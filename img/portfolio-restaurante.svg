@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f9f1e7"/><stop offset="1" stop-color="#ead8c3"/></linearGradient><linearGradient id="food" x2="1" y2="1"><stop stop-color="#ed9c48"/><stop offset="1" stop-color="#a9472f"/></linearGradient></defs>
+<rect width="960" height="600" fill="url(#bg)"/><rect x="30" y="28" width="900" height="544" rx="22" fill="#fffaf3" stroke="#e4d2bc" stroke-width="2"/>
+<path d="M30 80h900" stroke="#eee1d1" stroke-width="2"/><circle cx="58" cy="54" r="7" fill="#fb7185"/><circle cx="82" cy="54" r="7" fill="#fbbf24"/><circle cx="106" cy="54" r="7" fill="#34d399"/>
+<text x="145" y="61" fill="#365044" font-family="Georgia,serif" font-size="20" font-weight="700" letter-spacing="2">CASA OLIVA</text><text x="650" y="60" fill="#7b766c" font-family="Arial,sans-serif" font-size="13">Menú   Nosotros   Ubicación</text>
+<text x="76" y="150" fill="#9c5d38" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="3">COCINA DE TEMPORADA</text>
+<text x="76" y="214" fill="#25352d" font-family="Georgia,serif" font-size="43" font-weight="700">Sabores que</text><text x="76" y="264" fill="#25352d" font-family="Georgia,serif" font-size="43" font-weight="700">reúnen.</text>
+<text x="76" y="302" fill="#77766e" font-family="Arial,sans-serif" font-size="16">Platos frescos, ingredientes locales</text><text x="76" y="326" fill="#77766e" font-family="Arial,sans-serif" font-size="16">y momentos para compartir.</text>
+<rect x="76" y="356" width="174" height="48" rx="12" fill="#496b52"/><text x="101" y="386" fill="#fffdf8" font-family="Arial,sans-serif" font-size="14" font-weight="700">RESERVAR MESA</text>
+<text x="78" y="464" fill="#8a7966" font-family="Arial,sans-serif" font-size="13">MENÚ   ·   HORARIOS   ·   PEDIDOS</text>
+<circle cx="666" cy="315" r="195" fill="#f0dfca"/><circle cx="666" cy="315" r="161" fill="#fffdf8" stroke="#d6c2a8" stroke-width="4"/><circle cx="666" cy="315" r="127" fill="#f8edda"/>
+<ellipse cx="666" cy="317" rx="90" ry="76" fill="url(#food)"/><path d="M595 320q30-70 58-18t48-15q25-33 38 25t-43 66q-80 28-101-58" fill="#6e8e4d"/><circle cx="625" cy="285" r="16" fill="#eac45a"/><circle cx="702" cy="282" r="14" fill="#d14c3f"/><circle cx="686" cy="348" r="12" fill="#f4d074"/><path d="M644 253q-22-25 5-34M688 258q22-25 3-38" fill="none" stroke="#5b7c4a" stroke-width="9" stroke-linecap="round"/>
+<rect x="714" y="451" width="155" height="58" rx="13" fill="#fff" stroke="#e6d8c7"/><text x="735" y="476" fill="#637562" font-family="Arial,sans-serif" font-size="11">RESERVAS EN LÍNEA</text><text x="735" y="495" fill="#3e5e48" font-family="Arial,sans-serif" font-size="13" font-weight="700">Elige tu horario</text>
+</svg>
