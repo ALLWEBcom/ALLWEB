@@ -35,7 +35,7 @@
 
 html { scroll-behavior: smooth; }
 
-/* BODY: una sola definición (fondo con imagen + capa oscura) */
+/* Fondo limpio: tonos pizarra con reflejos de marca muy sutiles. */
 body {
     position: relative;
     isolation: isolate;
@@ -45,26 +45,17 @@ body {
     overflow-x: hidden;
     line-height: 1.6;
 
-    background-color: #080b12;
+    background-color: #111a29;
     background-image:
-        linear-gradient(rgba(3, 3, 5, .38), rgba(3, 3, 5, .38)),
-        url("../fondo-allweb-hd.jpg");
-    background-size: cover;
-    background-position: center;
+        radial-gradient(ellipse 68% 540px at 12% 0%, rgba(0,242,254,.085), transparent 76%),
+        radial-gradient(ellipse 52% 480px at 95% 6%, rgba(121,40,202,.075), transparent 74%),
+        linear-gradient(180deg, #182335 0%, #121b2a 42%, #101827 100%);
+    background-size: auto, auto, 100% 100%;
+    background-position: center top, center top, center;
     background-repeat: no-repeat;
     background-attachment: scroll;
 
     transition: opacity .2s ease, transform .2s ease;
-}
-
-/* Pantallas pequeñas: imagen ligera y sin fixed (iOS no lo soporta bien) */
-@media (max-width: 900px) {
-    body {
-        background-image:
-            linear-gradient(rgba(3, 3, 5, .38), rgba(3, 3, 5, .38)),
-            url("../fondo-allweb-hd.jpg");
-        background-attachment: scroll;
-    }
 }
 
 a { color: inherit; text-decoration: none; }
@@ -87,7 +78,7 @@ img, video { max-width: 100%; }
     inset: 0;
     z-index: -10;
     pointer-events: none;
-    opacity: .75;
+    opacity: .38;
     background-image:
         linear-gradient(rgba(0,242,254,.035) 1px, transparent 1px),
         linear-gradient(90deg, rgba(121,40,202,.032) 1px, transparent 1px),
