@@ -31,6 +31,13 @@
 .hero-brief-card>a { color:#126f80; font-weight:700; font-size:14px; }
 @media(max-width:900px){.hero-brief{min-height:260px;padding:10px 0 30px}}
 </style>
+<style>
+.demo-store-link { display:grid; grid-template-columns:1fr auto; align-items:center; gap:20px; max-width:820px; margin:28px auto 0; padding:22px 26px; border:1px solid rgba(255,255,255,.12); border-radius:16px; background:rgba(255,255,255,.035); }
+.demo-store-link h3 { margin:0 0 6px; font-size:17px; }
+.demo-store-link p { margin:0; color:var(--muted); font-size:14px; line-height:1.6; }
+.demo-store-link .btn { white-space:nowrap; }
+@media(max-width:650px){.demo-store-link{grid-template-columns:1fr}.demo-store-link .btn{width:100%;justify-content:center}}
+</style>
 </head>
 <body>
 
@@ -175,8 +182,12 @@
     <div class="section-heading centered">
       <div class="section-tag"><span></span> PORTAFOLIO</div>
       <h2>Explora los <span>conceptos demostrativos.</span></h2>
-      <p>Los ejemplos del portafolio muestran posibilidades de diseño; están identificados como demos y no como proyectos de clientes.</p>
+      <p>Los ejemplos del portafolio son conceptos demostrativos, no trabajos de clientes. También puedes explorar este ejemplo funcional de tienda.</p>
       <a class="btn btn-primary" href="portafolio.html">Ver conceptos de diseño <i class="fa-solid fa-arrow-right"></i></a>
+      <div class="demo-store-link">
+        <div><h3>Ejemplo funcional: tienda en línea</h3><p>Explora un catálogo digital con productos y contacto para pedidos. Se presenta como demo funcional, no como caso de cliente de ALLWEB.</p></div>
+        <a class="btn btn-whatsapp" href="https://lacentralcolombia.github.io/lacentralcom/#catalogo" target="_blank" rel="noopener noreferrer">Ver la tienda <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
     </div>
   </div>
 </section>
