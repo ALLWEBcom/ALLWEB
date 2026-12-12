@@ -17,6 +17,56 @@ document.addEventListener("DOMContentLoaded", () => {
         element.textContent = new Date().getFullYear();
     });
 
+    /* BIENVENIDA: se muestra una vez por sesión; el sonido solo tras tocar */
+    const welcomeIntro = document.getElementById("welcome-intro");
+    const welcomeSound = document.getElementById("welcome-sound");
+
+    if (welcomeIntro) {
+        let alreadyShown = false;
+
+        try {
+            alreadyShown = sessionStorage.getItem("allweb-welcome-shown") === "1";
+            if (!alreadyShown) sessionStorage.setItem("allweb-welcome-shown", "1");
+        } catch (_) {}
+
+        if (alreadyShown) {
+            welcomeIntro.remove();
+        } else {
+            window.setTimeout(() => welcomeIntro.remove(), 3400);
+        }
+    }
+
+    if (welcomeSound) {
+        welcomeSound.addEventListener("click", () => {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+
+            const audioContext = new AudioContextClass();
+            const now = audioContext.currentTime;
+
+            [[659.25, 0], [880, 0.13]].forEach(([frequency, offset]) => {
+                const oscillator = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                const start = now + offset;
+
+                oscillator.type = "sine";
+                oscillator.frequency.setValueAtTime(frequency, start);
+                gain.gain.setValueAtTime(0.0001, start);
+                gain.gain.exponentialRampToValueAtTime(0.075, start + 0.025);
+                gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.24);
+                oscillator.connect(gain);
+                gain.connect(audioContext.destination);
+                oscillator.start(start);
+                oscillator.stop(start + 0.26);
+            });
+
+            welcomeSound.classList.add("is-active");
+            welcomeSound.setAttribute("aria-pressed", "true");
+            welcomeSound.querySelector("span").textContent = "Sonido activado";
+            window.setTimeout(() => audioContext.close(), 700);
+        }, { once: true });
+    }
+
     /* 2. MENÚ MÓVIL */
     const menuToggle = document.getElementById("menu-toggle");
     const siteNav = document.getElementById("site-nav");
