@@ -9,8 +9,8 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const CFG = {
-    trails: 20,        // cantidad de líneas
-    size: 50,          // nodos por línea (largo de la estela)
+    trails: 8,         // cantidad de líneas
+    size: 28,          // nodos por línea (largo de la estela)
     friction: 0.5,
     dampening: 0.25,
     tension: 0.98,
@@ -106,7 +106,7 @@
   }
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.floor(window.innerWidth * dpr);
     canvas.height = Math.floor(window.innerHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
