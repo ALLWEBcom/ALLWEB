@@ -2038,6 +2038,7 @@ body.page-changing { opacity: 0; transform: translateY(5px); }
 .offer-number span { font-size: .48em; }
 .offer-content h2 { margin: 4px 0 14px; font-family: Orbitron, sans-serif; letter-spacing: .12em; }
 .offer-lead { max-width: 680px; margin: 0 auto 26px; color: var(--muted); line-height: 1.8; font-size: 1.02rem; }
+.offer-lead strong { color: var(--white); }
 .offer-note { max-width: 680px; margin: 18px auto 0; color: var(--muted-dark); font-size: .78rem; line-height: 1.6; }
 .offer-note i { color: var(--cyan); margin-right: 6px; }
 
