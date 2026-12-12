@@ -2969,7 +2969,15 @@ section::before,
         radial-gradient(ellipse at 50% 38%, rgba(0,242,254,.11), transparent 38%),
         radial-gradient(ellipse at 85% 75%, rgba(121,40,202,.08), transparent 35%),
         linear-gradient(145deg, rgba(15,23,42,.98), rgba(8,13,24,.98));
-    animation: welcome-dismiss .5s ease 2.8s forwards;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .65s ease, visibility .65s ease;
+}
+
+.welcome-intro.is-closing {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .welcome-intro__content {
@@ -3041,12 +3049,8 @@ section::before,
     to { opacity: 1; transform: translateY(0) scale(1); }
 }
 @keyframes welcome-text-in { to { opacity: 1; } }
-@keyframes welcome-dismiss {
-    to { opacity: 0; visibility: hidden; pointer-events: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .welcome-intro { animation-delay: .8s; animation-duration: .2s; }
+    .welcome-intro { transition-duration: .2s; }
     .welcome-intro__logo, .welcome-intro__tagline, .welcome-intro__sound {
         animation-duration: .01ms;
         animation-delay: 0ms;
