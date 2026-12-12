@@ -316,8 +316,8 @@ document.addEventListener("DOMContentLoaded", () => {
         let frameId;
 
         const updateBackground = () => {
-            currentX += (targetX - currentX) * 0.075;
-            currentY += (targetY - currentY) * 0.075;
+            currentX += (targetX - currentX) * 0.12;
+            currentY += (targetY - currentY) * 0.12;
 
             const dx = currentX - window.innerWidth / 2;
             const dy = currentY - window.innerHeight / 2;
@@ -329,7 +329,15 @@ document.addEventListener("DOMContentLoaded", () => {
             root.style.setProperty("--grid-x", (dx * 0.018) + "px");
             root.style.setProperty("--grid-y", (dy * 0.018) + "px");
 
-            frameId = requestAnimationFrame(updateBackground);
+            if (Math.abs(targetX - currentX) > 0.5 || Math.abs(targetY - currentY) > 0.5) {
+                frameId = requestAnimationFrame(updateBackground);
+            } else {
+                frameId = null;
+            }
+        };
+
+        const scheduleBackgroundUpdate = () => {
+            if (!frameId) frameId = requestAnimationFrame(updateBackground);
         };
 
         window.addEventListener("pointermove", event => {
@@ -337,19 +345,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
             targetX = event.clientX;
             targetY = event.clientY;
+            scheduleBackgroundUpdate();
         }, { passive: true });
 
         window.addEventListener("pointerleave", () => {
             targetX = window.innerWidth / 2;
             targetY = window.innerHeight / 2;
+            scheduleBackgroundUpdate();
         }, { passive: true });
 
         window.addEventListener("resize", () => {
             targetX = Math.min(targetX, window.innerWidth);
             targetY = Math.min(targetY, window.innerHeight);
+            scheduleBackgroundUpdate();
         }, { passive: true });
 
-        updateBackground();
+        scheduleBackgroundUpdate();
 
         window.addEventListener("pagehide", () => {
             if (frameId) cancelAnimationFrame(frameId);
@@ -374,13 +385,13 @@ document.addEventListener("DOMContentLoaded", () => {
             let lastTime = 0;
 
             const getParticleCount = () => {
-                if (window.innerWidth < 600) return 18;
-                if (window.innerWidth < 1000) return 28;
-                return 40;
+                if (window.innerWidth < 600) return 10;
+                if (window.innerWidth < 1000) return 16;
+                return 24;
             };
 
             const resizeCanvas = () => {
-                const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+                const ratio = Math.min(window.devicePixelRatio || 1, 1.25);
 
                 width = window.innerWidth;
                 height = window.innerHeight;
@@ -406,7 +417,12 @@ document.addEventListener("DOMContentLoaded", () => {
             };
 
             const drawParticles = time => {
-                const delta = Math.min(time - lastTime || 16, 40);
+                if (time - lastTime < 33) {
+                    animationFrame = requestAnimationFrame(drawParticles);
+                    return;
+                }
+
+                const delta = Math.min(time - lastTime || 33, 50);
                 lastTime = time;
 
                 ctx.clearRect(0, 0, width, height);
