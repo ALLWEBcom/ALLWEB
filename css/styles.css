@@ -48,7 +48,7 @@ body {
     background-color: #080b12;
     background-image:
         linear-gradient(rgba(3, 3, 5, .38), rgba(3, 3, 5, .38)),
-        url("../img/fondo-allweb-4k.jpg");
+        url("../fondo-allweb-hd.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -62,7 +62,7 @@ body {
     body {
         background-image:
             linear-gradient(rgba(3, 3, 5, .38), rgba(3, 3, 5, .38)),
-            url("../img/fondo-allweb-hd.jpg");
+            url("../fondo-allweb-hd.jpg");
         background-attachment: scroll;
     }
 }
