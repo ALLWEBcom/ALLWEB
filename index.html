@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ALLWEB | Diseño y Desarrollo Web</title>
-<meta name="description" content="ALLWEB crea páginas web profesionales, modernas y futuristas para empresas, negocios, tiendas y profesionales en Colombia.">
+<meta name="description" content="Diseño y desarrollo de páginas web para negocios en Colombia. Sitios claros, adaptables y con cotización según el alcance.">
 <meta name="theme-color" content="#030305">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ALLWEB | Diseño y Desarrollo Web">
@@ -17,11 +17,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<!-- ?v=3 evita que el navegador use una versión vieja guardada en caché -->
-<link rel="stylesheet" href="css/styles.css?v=10">
+<link rel="stylesheet" href="css/styles.css?v=12">
      <link rel="stylesheet" href="css/christmas.css?v=1">
-<!-- Three.js (figura 3D del hero) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+<style>
+.hero-brief { display:flex; align-items:center; justify-content:center; min-height:360px; padding:24px; }
+.hero-brief-card { width:min(100%,420px); padding:clamp(25px,4vw,40px); border:1px solid rgba(255,255,255,.12); border-radius:22px; background:linear-gradient(145deg,#fff,#f2f5f8); color:#172033; box-shadow:0 24px 70px rgba(0,0,0,.24); }
+.hero-brief-kicker { color:#087d91; font-size:11px; font-weight:800; letter-spacing:.14em; }
+.hero-brief-card h2 { margin:18px 0; color:#142033; font-size:clamp(23px,3vw,31px); line-height:1.2; }
+.hero-brief-card ul { display:grid; gap:13px; margin:0 0 24px; padding:0; list-style:none; }
+.hero-brief-card li { display:flex; align-items:center; gap:11px; color:#344157; font-size:14px; }
+.hero-brief-card li i { color:#07879b; }
+.hero-brief-card>a { color:#126f80; font-weight:700; font-size:14px; }
+@media(max-width:900px){.hero-brief{min-height:260px;padding:10px 0 30px}}
+</style>
+<style>
+.demo-store-link { display:grid; grid-template-columns:1fr auto; align-items:center; gap:20px; max-width:820px; margin:28px auto 0; padding:22px 26px; border:1px solid rgba(255,255,255,.12); border-radius:16px; background:rgba(255,255,255,.035); }
+.demo-store-link h3 { margin:0 0 6px; font-size:17px; }
+.demo-store-link p { margin:0; color:var(--muted); font-size:14px; line-height:1.6; }
+.demo-store-link .btn { white-space:nowrap; }
+@media(max-width:650px){.demo-store-link{grid-template-columns:1fr}.demo-store-link .btn{width:100%;justify-content:center}}
+</style>
 </head>
 <body>
 
@@ -30,8 +46,8 @@
     <div class="welcome-intro__logo" aria-label="ALLWEB">
       <span class="welcome-intro__bracket">&lt;</span><strong>ALLWEB</strong><span class="welcome-intro__bracket">/&gt;</span>
     </div>
-    <p class="welcome-intro__tagline">Bienvenido a ALLWEB</p>
-    <p class="welcome-intro__subtitle">Desarrolladores web de confianza</p>
+    <p class="welcome-intro__tagline">Diseño y desarrollo web</p>
+    <p class="welcome-intro__subtitle">Soluciones claras para tu negocio</p>
   </div>
 </div>
 
@@ -40,12 +56,7 @@
 <div class="background-grid" aria-hidden="true"></div>
 <div class="background-glow glow-one" aria-hidden="true"></div>
 <div class="background-glow glow-two" aria-hidden="true"></div>
-<div class="allweb-motion-bg" aria-hidden="true">
-<div class="motion-orb motion-orb-cyan"></div>
-<div class="motion-orb motion-orb-purple"></div>
-<div class="motion-grid"></div>
-<div class="motion-cursor"></div>
-</div>
+
 
 <!-- HEADER -->
 <header class="site-header">
@@ -56,11 +67,11 @@
 </a>
 <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
 <nav class="site-nav" id="site-nav">
-<div class="nav-pill-indicator" aria-hidden="true"></div>
+
 <a href="index.html" class="active" aria-current="page">Inicio</a>
 <a href="servicios.html">Servicios</a>
 <a href="portafolio.html">Portafolio</a>
-<a href="planes.html">Oferta</a>
+<a href="planes.html">Precios</a>
 <a href="nosotros.html">Nosotros</a>
 <a href="contacto.html">Contacto</a>
 <a href="https://wa.me/573042753303?text=Hola%20ALLWEB%2C%20deseo%20asesor%C3%ADa%20para%20crear%20mi%20p%C3%A1gina%20web" class="nav-whatsapp" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
@@ -74,166 +85,75 @@
 <section class="hero">
 <div class="hero-content">
 
-<div class="hero-badge hero-badge-promo"><span class="status-dot"></span> PROMOCIÓN DE LANZAMIENTO · 50% DE DESCUENTO</div>
+<div class="hero-badge"><span class="status-dot"></span> DISEÑO Y DESARROLLO WEB · COLOMBIA</div>
 
-<h1>Tu negocio merece <span>una web extraordinaria.</span></h1>
+<h1>Páginas web claras, <span>hechas para tu negocio.</span></h1>
 
-<p class="hero-description">Creamos páginas web modernas, profesionales y estratégicas para convertir visitantes en clientes.</p>
+<p class="hero-description">Diseñamos y desarrollamos sitios que presentan tus servicios con claridad y facilitan el contacto con tus clientes.</p>
 
 <p class="hero-starting-price"><i class="fa-solid fa-tag" aria-hidden="true"></i> Páginas web desde <strong>$200.000 COP</strong></p>
 
 <!-- 1) Botones principales -->
 <div class="hero-buttons">
-  <div class="checkout-container" id="checkout-widget">
-    <button id="ate" class="btn btn-primary checkout-btn" type="button">
-      <span class="ate__label">Cotizar ahora</span>
-      <svg class="ate__cart" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-        <path fill="currentColor" d="M17 18c-1.1 0-1.9.9-1.9 2s.9 2 1.9 2 2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.9.9-1.9 2s.9 2 1.9 2 2-.9 2-2-.9-2-2-2z"/>
-      </svg>
-    </button>
-
-    <div class="confirm" aria-live="polite">¡Listo! Abriendo WhatsApp <i class="fa-solid fa-check"></i></div>
-  </div>
+  <a href="https://wa.me/573042753303?text=Hola%20ALLWEB%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20desde%20%24200.000%20COP." class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Solicitar cotización</a>
 
   <a href="portafolio.html" class="btn btn-primary">Ver portafolio <i class="fa-solid fa-arrow-right"></i></a>
 </div>
 
-<!-- 2) Promoción del 50% -->
+<!-- Precio y alcance claros -->
 <div class="hero-promo">
-  <a href="https://wa.me/573042753303?text=Hola%20ALLWEB%2C%20quiero%20aprovechar%20el%2050%25%20de%20descuento%20y%20comenzar%20mi%20proyecto%20web" class="promo-link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Quiero aprovechar el 50% <i class="fa-solid fa-arrow-right"></i></a>
-  <small><a href="legal.html#promos">Aplican términos y condiciones</a></small>
+  <a href="planes.html" class="promo-link"><i class="fa-solid fa-circle-info"></i> Consulta precios y alcance <i class="fa-solid fa-arrow-right"></i></a>
+  <small>Páginas web desde $200.000 COP. El valor final depende del proyecto acordado.</small>
 </div>
 
-<!-- 3) Datos de confianza -->
+<!-- 3) Compromisos de trabajo -->
 <div class="hero-trust">
-<div><strong>100%</strong><span>Diseño personalizado</span></div>
-<div><strong>24/7</strong><span>Presencia digital</span></div>
-<div><strong>∞</strong><span>Posibilidades</span></div>
+<div><strong>A tu medida</strong><span>Diseño personalizado</span></div>
+<div><strong>Adaptable</strong><span>Diseñado para móviles</span></div>
+<div><strong>Por escrito</strong><span>Alcance y precio acordados</span></div>
 </div>
 
 </div>
 
-<div class="hero-visual hero-3d">
-  <div class="hero-orbit orbit-one" aria-hidden="true"></div>
-  <div class="hero-orbit orbit-two" aria-hidden="true"></div>
-
-  <div class="hero-3d-stage" id="allweb-3d" role="img" aria-label="Figura 3D interactiva con los colores de ALLWEB"></div>
-
-  <div class="hero-3d-label">
-    <span class="status-dot"></span>
-    DISEÑO DIGITAL · ALLWEB
+<div class="hero-visual hero-brief">
+  <div class="hero-brief-card">
+    <span class="hero-brief-kicker">ALLWEB · WEB SOLUTIONS</span>
+    <h2>Tu sitio debe ayudar a entenderte.</h2>
+    <ul>
+      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Qué ofrece tu negocio</span></li>
+      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Por qué elegirte</span></li>
+      <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Cómo ponerse en contacto</span></li>
+    </ul>
+    <a href="contacto.html">Conversemos sobre tu proyecto <i class="fa-solid fa-arrow-right"></i></a>
   </div>
 </div>
 </section>
 
-<!-- VIDEOS -->
-<section class="video-showcase" id="video">
-<div class="section-container">
-<div class="section-heading centered">
-<div class="section-tag"><span></span> ALLWEB EXPERIENCE</div>
-<h2>Diseñamos el futuro <span>de tu presencia digital.</span></h2>
-<p>Una página web no tiene que ser solamente bonita. Debe representar tu marca y ayudar a vender.</p>
-</div>
-
-<div class="video-wrapper">
-<div class="video-line video-line-top"></div>
-<div class="video-frame">
-<video class="allweb-video" autoplay muted loop playsinline preload="metadata"><source src="videoallweb.mp4" type="video/mp4">Tu navegador no soporta videos HTML5.</video>
-<div class="video-overlay"></div>
-<div class="video-label"><span class="status-dot"></span> ALLWEB DIGITAL EXPERIENCE · 01</div>
-</div>
-<div class="video-line video-line-bottom"></div>
-</div>
-
-<div class="video-wrapper video-wrapper-secondary">
-<div class="video-line video-line-top"></div>
-<div class="video-frame">
-<video class="allweb-video" autoplay muted loop playsinline preload="metadata"><source src="videoallweb2.mp4" type="video/mp4">Tu navegador no soporta videos HTML5.</video>
-<div class="video-overlay"></div>
-<div class="video-label"><span class="status-dot"></span> ALLWEB DIGITAL EXPERIENCE · 02</div>
-</div>
-<div class="video-line video-line-bottom"></div>
-</div>
-</div>
-</section>
-
-<!-- STATS -->
+<!-- BENEFICIOS CLAROS -->
 <section class="stats-section">
 <div class="section-container stats-grid">
-<div class="stat-card"><span class="stat-number">01</span><strong>Diseño</strong><p>Interfaces modernas y profesionales.</p></div>
-<div class="stat-card"><span class="stat-number">02</span><strong>Experiencia</strong><p>Navegación rápida, clara y atractiva.</p></div>
-<div class="stat-card"><span class="stat-number">03</span><strong>Conversión</strong><p>Botones y estructuras pensadas para vender.</p></div>
-<div class="stat-card"><span class="stat-number">04</span><strong>Presencia</strong><p>Tu negocio disponible desde cualquier dispositivo.</p></div>
+<div class="stat-card"><strong>Información clara</strong><p>Organizamos el contenido para que tus visitantes entiendan tus servicios.</p></div>
+<div class="stat-card"><strong>Diseño adaptable</strong><p>Preparamos la experiencia para celulares, tablets y computadores.</p></div>
+<div class="stat-card"><strong>Contacto directo</strong><p>Facilitamos que tus clientes te escriban por los canales de tu negocio.</p></div>
 </div>
 </section>
 
-<!-- SERVICIOS (con imágenes) -->
+<!-- SERVICIOS PRINCIPALES -->
 <section class="section" id="servicios">
 <div class="section-container">
 <div class="section-heading">
-<div class="section-tag"><span></span> LO QUE HACEMOS</div>
-<h2>Soluciones digitales <span>hechas para crecer.</span></h2>
-<p>Desde una página empresarial hasta una tienda online, construimos experiencias digitales adaptadas a tu negocio.</p>
+<div class="section-tag"><span></span> SERVICIOS</div>
+<h2>Una web pensada para <span>lo que tu negocio necesita.</span></h2>
+<p>Desde una página de presentación hasta una tienda en línea, definimos la solución según tus objetivos.</p>
 </div>
-
-<div class="services-showcase">
-
-<div class="carousel3d" id="carousel3d" role="region" aria-roledescription="carrusel" aria-label="Servicios de ALLWEB">
- 
-  <div class="c3d-stage" id="c3d-stage" tabindex="0" aria-label="Desliza o usa las flechas del teclado para ver los servicios">
- 
-    <article class="c3d-item" data-title="Diseño Web" data-text="Páginas modernas, profesionales y adaptadas completamente a la identidad de tu negocio." data-link="servicios.html" data-cta="Conocer servicio">
-      <img src="img/servicio-web.webp" alt="Ejemplo de diseño web profesional para empresa de construcción en pantalla de escritorio y celular" width="1024" height="1024" loading="lazy" decoding="async" draggable="false">
-      <span class="c3d-badge">CONCEPTO DEMOSTRATIVO</span>
-    </article>
- 
-    <article class="c3d-item" data-title="Tiendas Online" data-text="Catálogos digitales, productos, carrito, contacto y herramientas para vender online." data-link="servicios.html" data-cta="Conocer servicio">
-      <img src="img/servicio-tienda.webp
-        
-        
-        " alt="Ejemplo de tienda online con catálogo de productos, carrito y pagos seguros" width="1024" height="1024" loading="lazy" decoding="async" draggable="false">
-      <span class="c3d-badge">CONCEPTO DEMOSTRATIVO</span>
-    </article>
- 
-    <article class="c3d-item" data-title="Diseño Responsive" data-text="Tu sitio funcionando correctamente en teléfonos, tablets, computadores y pantallas grandes." data-link="servicios.html" data-cta="Conocer servicio">
-      <img src="img/servicio-responsive.webp" alt="Ejemplo de página web adaptada a computador, tablet y celular" width="1024" height="1024" loading="lazy" decoding="async" draggable="false">
-      <span class="c3d-badge">CONCEPTO DEMOSTRATIVO</span>
-    </article>
- 
-    <article class="c3d-item" data-title="Optimización" data-text="Estructuras rápidas y optimizadas para ofrecer una experiencia fluida." data-link="servicios.html" data-cta="Conocer servicio">
-      <img src="img/servicio-optimizacion.webp" alt="Ejemplo de panel de rendimiento y velocidad de un sitio web" width="1024" height="1024" loading="lazy" decoding="async" draggable="false">
-      <span class="c3d-badge">CONCEPTO DEMOSTRATIVO</span>
-    </article>
- 
-    <article class="c3d-item" data-title="Landing Pages" data-text="Páginas enfocadas en presentar productos, servicios y campañas." data-link="servicios.html" data-cta="Conocer servicio">
-      <img src="img/servicio-landing.webp" alt="Ejemplo de landing page de alta conversión con llamado a la acción y testimonios" width="1024" height="1024" loading="lazy" decoding="async" draggable="false">
-      <span class="c3d-badge">CONCEPTO DEMOSTRATIVO</span>
-    </article>
- 
-    <article class="c3d-item" data-title="WhatsApp Business" data-text="Integramos accesos directos para que tus clientes puedan contactarte rápidamente." data-link="contacto.html" data-cta="Solicitar información">
-      <img src="img/servicio-whatsapp.webp" alt="Ejemplo de página web con chat integrado a WhatsApp Business" width="1024" height="1024" loading="lazy" decoding="async" draggable="false">
-      <span class="c3d-badge">CONCEPTO DEMOSTRATIVO</span>
-    </article>
- 
-  </div>
- 
-  <button type="button" class="c3d-nav c3d-prev" aria-label="Servicio anterior"><i class="fa-solid fa-chevron-left"></i></button>
-  <button type="button" class="c3d-nav c3d-next" aria-label="Servicio siguiente"><i class="fa-solid fa-chevron-right"></i></button>
- 
-  <div class="c3d-info" aria-live="polite">
-    <span class="c3d-count">01 / 06</span>
-    <h3 class="c3d-title">Diseño Web</h3>
-    <p class="c3d-text">Páginas modernas, profesionales y adaptadas completamente a la identidad de tu negocio.</p>
-    <a class="btn btn-primary c3d-link" href="servicios.html"><span>Conocer servicio</span> <i class="fa-solid fa-arrow-right"></i></a>
-  </div>
- 
-  <div class="c3d-dots" role="tablist" aria-label="Elegir servicio"></div>
- 
+<div class="services-grid">
+<article class="service-card"><div class="service-icon"><i class="fa-solid fa-laptop-code"></i></div><h3>Páginas web</h3><p>Presenta tu negocio, servicios y formas de contacto en un sitio propio y fácil de recorrer.</p><a class="text-link" href="servicios.html">Ver qué incluye <i class="fa-solid fa-arrow-right"></i></a></article>
+<article class="service-card"><div class="service-icon"><i class="fa-solid fa-cart-shopping"></i></div><h3>Tiendas y catálogos</h3><p>Organiza tus productos y facilita consultas o pedidos; los pagos en línea se cotizan según proveedor.</p><a class="text-link" href="servicios.html">Ver opciones <i class="fa-solid fa-arrow-right"></i></a></article>
+<article class="service-card"><div class="service-icon"><i class="fa-solid fa-bullseye"></i></div><h3>Landing pages</h3><p>Una página enfocada en un servicio, producto o campaña con una acción principal clara.</p><a class="text-link" href="servicios.html">Conocer el servicio <i class="fa-solid fa-arrow-right"></i></a></article>
 </div>
- 
-</div><!-- /services-showcase -->
-</div><!-- /section-container -->
-</section><!-- /servicios -->
+<div style="text-align:center;margin-top:28px"><a href="servicios.html" class="btn btn-primary">Ver todos los servicios <i class="fa-solid fa-arrow-right"></i></a></div>
+</div>
+</section>
 
 <!-- POR QUÉ ALLWEB -->
 <section class="section section-dark">
@@ -241,14 +161,14 @@
 <div class="split-section">
 <div>
 <div class="section-tag"><span></span> ¿POR QUÉ ALLWEB?</div>
-<h2>No hacemos páginas. <span>Construimos experiencias.</span></h2>
-<p class="large-text">Analizamos la identidad de tu negocio y la convertimos en una experiencia digital moderna.</p>
+<h2>Diseño claro. <span>Trabajo con alcance definido.</span></h2>
+<p class="large-text">Primero entendemos qué necesita tu negocio. Después acordamos por escrito el alcance, el precio y los próximos pasos.</p>
 <a href="nosotros.html" class="text-link">Conocer ALLWEB <i class="fa-solid fa-arrow-right"></i></a>
 </div>
 <div class="feature-list">
-<div class="feature-item"><span>01</span><div><h3>Diseño personalizado</h3><p>Nada de páginas genéricas. Cada proyecto tiene su propia identidad.</p></div></div>
+<div class="feature-item"><span>01</span><div><h3>Diseño personalizado</h3><p>Definimos contigo la estructura y el estilo antes de desarrollar.</p></div></div>
 <div class="feature-item"><span>02</span><div><h3>Experiencia móvil</h3><p>Diseñamos pensando primero en las personas que visitan desde su celular.</p></div></div>
-<div class="feature-item"><span>03</span><div><h3>Conexión directa</h3><p>Facilitamos que tus visitantes se conviertan en clientes.</p></div></div>
+<div class="feature-item"><span>03</span><div><h3>Conexión directa</h3><p>Agregamos enlaces y botones para que contactar con tu negocio sea sencillo.</p></div></div>
 </div>
 </div>
 </div>
@@ -256,137 +176,20 @@
 
 
 
-  <!-- SECCIÓN CARRUSEL 3D DE PROYECTOS / QR -->
-<section class="section qr-carousel-section" id="demostraciones">
+  <!-- PORTAFOLIO TRANSPARENTE -->
+<section class="section section-dark" id="demostraciones">
   <div class="section-container">
     <div class="section-heading centered">
-      <div class="section-tag"><span></span> PROYECTOS EN VIVO</div>
-      <h2>Escanea y prueba <span>nuestros desarrollos.</span></h2>
-      <p>Desliza o usa las flechas para explorar cada proyecto y escanea el código QR con tu celular para navegar en vivo.</p>
-    </div>
-
-    <div class="carrusel-3d-wrapper" id="carrusel-qr-3d">
-      
-      <!-- Escena 3D -->
-      <div class="c3d-stage-qr">
-
-        <!-- Proyecto 1: Mi Trabajo Listo -->
-        <article class="c3d-card-qr active" data-index="0">
-          <div class="qr-card-header">
-            <span class="c3d-badge-qr"><i class="fa-solid fa-laptop-code"></i> PLATAFORMA WEB</span>
-            <h3>Mi Trabajo Listo</h3>
-            <p>Solución atus trabajos de tu univesidad acompañamiento en tus trabajos .</p>
-          </div>
-          <div class="qr-card-body">
-            <div class="qr-frame-3d">
-             <img src="tuayuda.png" alt="QR Mi Trabajo Listo" width="170" height="170" loading="lazy">
-              <span><i class="fa-solid fa-mobile-screen"></i> ESCANEAR PROYECTO</span>
-            </div>
-          </div>
-          <div class="qr-card-footer">
-            <a href="https://allwebcom.github.io/mitrabajolistocom/" target="_blank" rel="noopener noreferrer" class="c3d-btn-qr">
-              Visitar sitio <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Proyecto 2: ALLWEB Demo -->
-        <article class="c3d-card-qr" data-index="1">
-          <div class="qr-card-header">
-            <span class="c3d-badge-qr"><i class="fa-solid fa-store"></i> La Central</span>
-            <h3>Tienda Online</h3>
-            <p>Experiencia de compra fluida con catálogo de productos, carrito dinámico y pasarela a WhatsApp.</p>
-          </div>
-          <div class="qr-card-body">
-            <div class="qr-frame-3d">
-             <img src="adobe-express-qr-code.png" alt="QR La Central" width="170" height="170" loading="lazy">
-              <span><i class="fa-solid fa-mobile-screen"></i> ESCANEAR PROYECTO</span>
-            </div>
-          </div>
-          <div class="qr-card-footer">
-           <a href="https://lacentralcolombia.github.io/lacentralcom/#catalogo" target="_blank" rel="noopener noreferrer" class="c3d-btn-qr">
-              Visitar sitio <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
-          </div>
-        </article>
-
-      </div>
-
-      <!-- Navegación -->
-      <button type="button" class="c3d-nav-qr c3d-prev-qr" aria-label="Proyecto anterior"><i class="fa-solid fa-chevron-left"></i></button>
-      <button type="button" class="c3d-nav-qr c3d-next-qr" aria-label="Proyecto siguiente"><i class="fa-solid fa-chevron-right"></i></button>
-
-      <!-- Indicadores de puntos -->
-      <div class="c3d-dots-qr"></div>
-
-    </div>
-  </div>
-</section>
-<!-- RESEÑAS (Firebase) -->
-<section id="resenas" class="aw-reviews-section">
-<div class="aw-reviews-container">
-
-  <div class="aw-reviews-head">
-  <div class="section-tag"><span></span> EXPERIENCIAS REALES</div>
-  <h2>Lo que dicen nuestros clientes</h2>
-  <p class="aw-reviews-subtitle">Tu opinión nos ayuda a construir una mejor experiencia digital.</p>
-
-  <div class="aw-review-summary">
-    <span class="aw-review-average" id="resenas-promedio">0.0</span>
-    <span class="aw-review-stars" id="resenas-resumen-estrellas" aria-hidden="true">☆☆☆☆☆</span>
-    <span id="resenas-total">0 opiniones</span>
-  </div>
-
-  </div><!-- /aw-reviews-head -->
-
-  <div class="aw-reviews-layout">
-
-  <form id="resenas-formulario" novalidate>
-    <h3>Comparte tu experiencia</h3>
-
-    <div>
-      <label for="resenas-nombre">Tu nombre</label>
-      <input id="resenas-nombre" type="text" maxlength="60" autocomplete="name" required>
-    </div>
-
-    <div>
-      <span class="aw-label" id="resenas-estrellas-label">Tu calificación</span>
-      <div id="resenas-estrellas" role="group" aria-labelledby="resenas-estrellas-label">
-        <button type="button" data-rating="1" aria-label="1 estrella" aria-pressed="false">★</button>
-        <button type="button" data-rating="2" aria-label="2 estrellas" aria-pressed="false">★</button>
-        <button type="button" data-rating="3" aria-label="3 estrellas" aria-pressed="false">★</button>
-        <button type="button" data-rating="4" aria-label="4 estrellas" aria-pressed="false">★</button>
-        <button type="button" data-rating="5" aria-label="5 estrellas" aria-pressed="false">★</button>
+      <div class="section-tag"><span></span> PORTAFOLIO</div>
+      <h2>Explora los <span>conceptos demostrativos.</span></h2>
+      <p>Los ejemplos del portafolio son conceptos demostrativos, no trabajos de clientes. También puedes explorar este ejemplo funcional de tienda.</p>
+      <a class="btn btn-primary" href="portafolio.html">Ver conceptos de diseño <i class="fa-solid fa-arrow-right"></i></a>
+      <div class="demo-store-link">
+        <div><h3>Ejemplo funcional: tienda en línea</h3><p>Explora un catálogo digital con productos y contacto para pedidos. Se presenta como demo funcional, no como caso de cliente de ALLWEB.</p></div>
+        <a class="btn btn-whatsapp" href="https://lacentralcolombia.github.io/lacentralcom/#catalogo" target="_blank" rel="noopener noreferrer">Ver la tienda <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
       </div>
     </div>
-
-    <div>
-      <label for="resenas-texto">Tu opinión</label>
-      <textarea id="resenas-texto" maxlength="500" required></textarea>
-    </div>
-
-    <!-- Campo trampa contra bots (no lo borres) -->
-    <input type="text" id="resenas-web" class="aw-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-    <label class="aw-check">
-      <input type="checkbox" id="resenas-acepto" required>
-      <span>Acepto la <a href="legal.html#datos">política de tratamiento de datos</a>.</span>
-    </label>
-
-    <button type="submit" id="resenas-enviar">Publicar reseña</button>
-    <p id="resenas-mensaje" role="status" aria-live="polite"></p>
-  </form>
-
-  <div class="aw-reviews-list-wrap">
-    <h3>Opiniones de nuestros clientes</h3>
-    <div id="resenas-lista">
-      <div class="aw-review-empty">Cargando opiniones...</div>
-    </div>
   </div>
-
-  </div><!-- /aw-reviews-layout -->
-
-</div>
 </section>
 
 <!-- MEDIOS DE PAGO -->
@@ -394,9 +197,9 @@
 <div class="section-container">
 <div class="payment-panel">
 <div class="payment-copy">
-<div class="section-tag"><span></span> MEDIOS DE PAGO</div>
-<h2>Tu proyecto, <span>pago fácil y seguro.</span></h2>
-<p>Para contratar un servicio de ALLWEB puedes consultar la disponibilidad de los medios de pago antes de realizar la transferencia.</p>
+<div class="section-tag"><span></span> OPCIONES DE PAGO</div>
+<h2>Condiciones claras <span>antes de iniciar.</span></h2>
+<p>La forma de pago y el titular se confirman por escrito en la cotización. Solicita los datos oficiales por WhatsApp antes de transferir.</p>
 </div>
 <div class="payment-methods">
 <div class="payment-card payment-nequi">
@@ -404,7 +207,7 @@
 <div><span class="payment-label">MEDIO DE PAGO</span><h3>Nequi</h3><p>Pago digital desde tu celular.</p></div>
 </div>
 </div>
-<div class="payment-note"><i class="fa-solid fa-shield-halved"></i><span>Solicita por WhatsApp los datos de pago vigentes antes de realizar cualquier transferencia. Consulta los <a href="legal.html#pagos">términos de pago</a>.</span></div>
+<div class="payment-note"><i class="fa-solid fa-shield-halved"></i><span>Confirma por WhatsApp el valor, el titular y los datos de pago antes de realizar una transferencia.</span></div>
 </div>
 </div>
 </section>
@@ -415,8 +218,8 @@
 <div class="section-container">
 <div class="cta-content">
 <div class="section-tag"><span></span> EMPECEMOS</div>
-<h2>¿Listo para llevar <span>tu negocio al siguiente nivel?</span></h2>
-<p>Cuéntanos qué necesitas y diseñaremos una propuesta para tu negocio.</p>
+<h2>¿Quieres conversar <span>sobre tu proyecto?</span></h2>
+<p>Cuéntanos qué hace tu negocio y qué te gustaría que lograra tu página.</p>
 <a href="https://wa.me/573042753303?text=Hola%20ALLWEB%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web" class="btn btn-whatsapp btn-large" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Cotizar por WhatsApp</a>
 </div>
 </div>
@@ -440,17 +243,17 @@
 <a href="index.html">Inicio</a>
 <a href="servicios.html">Servicios</a>
 <a href="portafolio.html">Portafolio</a>
-<a href="planes.html">Oferta</a>
+<a href="planes.html">Precios</a>
 </div>
 
 <div class="footer-column">
 <h4>ALLWEB</h4>
 <a href="nosotros.html">Nosotros</a>
 <a href="contacto.html">Contacto</a>
-<a href="legal.html#terminos">Términos y condiciones</a>
-<a href="legal.html#datos">Política de datos</a>
-<a href="legal.html#retracto">Derecho de retracto</a>
-<a href="legal.html#pqr">PQR y SIC</a>
+
+
+
+
 </div>
 
 <div class="footer-column">
@@ -482,653 +285,19 @@
 <a href="https://wa.me/573042753303?text=Hola%20ALLWEB%2C%20deseo%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar con ALLWEB por WhatsApp"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
 
 <!-- SCRIPT PRINCIPAL -->
-<script src="js/app.js?v=7"></script>
-<script src="js/cursor-trail.js?v=3"></script>
+<script src="js/app.js?v=8"></script>
 
-<!-- MENÚ: LUZ DESLIZANTE (solo escritorio) -->
-<script>
-(() => {
-  const nav = document.getElementById("site-nav");
-  if (!nav) return;
 
-  const indicator = nav.querySelector(".nav-pill-indicator");
-  const links = Array.from(nav.querySelectorAll("a:not(.nav-whatsapp)"));
-  if (!indicator || !links.length) return;
 
-  const isDesktop = () => window.innerWidth > 900;
 
-  function move(el) {
-    if (!el || !isDesktop()) return;
-    const navRect = nav.getBoundingClientRect();
-    const r = el.getBoundingClientRect();
-    indicator.style.transform = "translateX(" + (r.left - navRect.left) + "px)";
-    indicator.style.width = r.width + "px";
-  }
 
-  const current = () => nav.querySelector("a.active") || links[0];
 
-  function init() { move(current()); }
 
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(init);
-  window.addEventListener("load", init);
-  window.addEventListener("resize", init, { passive: true });
-  init();
 
-  links.forEach(link => {
-    link.addEventListener("mouseenter", () => move(link));
-    link.addEventListener("focus", () => move(link));
-  });
 
-  nav.addEventListener("mouseleave", () => move(current()));
-})();
-</script>
-
-<!-- BOTÓN CON CAMIÓN -->
-<script>
-(() => {
-  const widget = document.getElementById("checkout-widget");
-  const btn = document.getElementById("ate");
-  if (!widget || !btn) return;
-
-  const url = "https://wa.me/573042753303?text=" +
-    encodeURIComponent("Hola ALLWEB, quiero cotizar mi página web.");
-
-  btn.addEventListener("click", () => {
-    if (widget.classList.contains("animating") || widget.classList.contains("success")) return;
-
-    const win = window.open("", "_blank");
-    if (win) win.opener = null;
-
-    widget.classList.add("is-packing", "animating");
-
-    setTimeout(() => {
-      widget.classList.remove("animating");
-      widget.classList.add("success");
-
-      setTimeout(() => {
-        if (win) win.location.href = url;
-        else window.location.href = url;
-      }, 700);
-
-      /* Vuelve al estado inicial para poder usar el botón otra vez */
-      setTimeout(() => {
-        widget.classList.remove("success", "is-packing");
-      }, 3800);
-    }, 1000);
-  });
-})();
-</script>
-
-<!-- FIGURA 3D DEL HERO -->
-<script>
-window.addEventListener("load", () => {
-  const host = document.getElementById("allweb-3d");
-  if (!host) return;
-
-  const fallback = () => {
-    host.innerHTML =
-      '<div style="height:100%;display:grid;place-items:center;font-family:Orbitron,sans-serif;' +
-      'font-size:64px;color:#00f2fe;text-shadow:0 0 30px rgba(0,242,254,.4)">&lt;/&gt;</div>';
-  };
-
-  const lite = window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
-  if (lite || !window.THREE) { fallback(); return; }
-
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  } catch (e) {
-    fallback();
-    return;
-  }
-
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-  host.appendChild(renderer.domElement);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-  camera.position.set(0, 0, 7);
-
-  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-
-  const lightCyan = new THREE.PointLight(0x00f2fe, 2.2, 30);
-  lightCyan.position.set(4, 3, 5);
-  scene.add(lightCyan);
-
-  const lightPurple = new THREE.PointLight(0x7928ca, 2.2, 30);
-  lightPurple.position.set(-4, -3, 4);
-  scene.add(lightPurple);
-
-  const group = new THREE.Group();
-  scene.add(group);
-
-  // Núcleo sólido
-  const coreGeo = new THREE.IcosahedronGeometry(1.15, 0);
-  const core = new THREE.Mesh(
-    coreGeo,
-    new THREE.MeshStandardMaterial({
-      color: 0x0b1020,
-      metalness: 0.85,
-      roughness: 0.28,
-      emissive: 0x00222a
-    })
-  );
-  group.add(core);
-
-  group.add(new THREE.LineSegments(
-    new THREE.EdgesGeometry(coreGeo),
-    new THREE.LineBasicMaterial({ color: 0x00f2fe })
-  ));
-
-  // Malla exterior
-  const shellGeo = new THREE.IcosahedronGeometry(1.95, 1);
-  const shell = new THREE.LineSegments(
-    new THREE.EdgesGeometry(shellGeo),
-    new THREE.LineBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.55 })
-  );
-  group.add(shell);
-
-  // Anillos
-  const ring1 = new THREE.Mesh(
-    new THREE.TorusGeometry(2.6, 0.012, 8, 140),
-    new THREE.MeshBasicMaterial({ color: 0x00f2fe, transparent: true, opacity: 0.65 })
-  );
-  ring1.rotation.x = Math.PI / 2.6;
-  group.add(ring1);
-
-  const ring2 = new THREE.Mesh(
-    new THREE.TorusGeometry(2.25, 0.01, 8, 140),
-    new THREE.MeshBasicMaterial({ color: 0x7928ca, transparent: true, opacity: 0.7 })
-  );
-  ring2.rotation.y = Math.PI / 2.8;
-  ring2.rotation.x = -Math.PI / 5;
-  group.add(ring2);
-
-  // Partículas
-  const COUNT = 180;
-  const positions = new Float32Array(COUNT * 3);
-  for (let i = 0; i < COUNT; i++) {
-    const r = 3 + Math.random() * 1.6;
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-    positions[i * 3]     = r * Math.sin(phi) * Math.cos(theta);
-    positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-    positions[i * 3 + 2] = r * Math.cos(phi);
-  }
-  const pGeo = new THREE.BufferGeometry();
-  pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  const points = new THREE.Points(
-    pGeo,
-    new THREE.PointsMaterial({ color: 0x78dcff, size: 0.045, transparent: true, opacity: 0.8 })
-  );
-  group.add(points);
-
-  function resize() {
-    const w = host.clientWidth || 400;
-    const h = host.clientHeight || 400;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    camera.position.z = w < 420 ? 8.4 : 7;
-  }
-
-  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(host);
-  window.addEventListener("resize", resize, { passive: true });
-  resize();
-
-  // Interacción con el mouse (suave)
-  let tx = 0, ty = 0;
-  host.addEventListener("pointermove", e => {
-    if (e.pointerType === "touch") return;
-    const r = host.getBoundingClientRect();
-    tx = ((e.clientX - r.left) / r.width - 0.5) * 0.9;
-    ty = ((e.clientY - r.top) / r.height - 0.5) * 0.9;
-  }, { passive: true });
-  host.addEventListener("pointerleave", () => { tx = 0; ty = 0; });
-
-  let running = false, visible = true, frame = null;
-
-  function render() {
-    renderer.render(scene, camera);
-  }
-
-  function tick() {
-    if (!running) return;
-    group.rotation.y += 0.0045 + (tx - group.rotation.y * 0) * 0;
-    group.rotation.x += (ty * 0.6 - group.rotation.x) * 0.04;
-    shell.rotation.y -= 0.003;
-    ring1.rotation.z += 0.004;
-    ring2.rotation.z -= 0.005;
-    points.rotation.y += 0.0008;
-    group.position.x += (tx * 0.35 - group.position.x) * 0.05;
-    render();
-    frame = requestAnimationFrame(tick);
-  }
-
-  function start() {
-    if (reduced || running || !visible || document.hidden) return;
-    running = true;
-    frame = requestAnimationFrame(tick);
-  }
-
-  function stop() {
-    running = false;
-    if (frame) cancelAnimationFrame(frame);
-    frame = null;
-  }
-
-  render();
-
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(entries => {
-      visible = entries[0].isIntersecting;
-      visible ? start() : stop();
-    }, { threshold: 0.05 }).observe(host);
-  }
-
-  document.addEventListener("visibilitychange", () => {
-    document.hidden ? stop() : start();
-  });
-
-  start();
-});
-</script>
-
-<!-- RESEÑAS CON FIREBASE -->
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getFirestore, collection, addDoc, query, where, getDocs, serverTimestamp }
-  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyABpaGuzz2oW7CqGi4gyK6klY29fbKh8Nw",
-  authDomain: "allweb-resenas.firebaseapp.com",
-  projectId: "allweb-resenas",
-  storageBucket: "allweb-resenas.firebasestorage.app",
-  messagingSenderId: "384949733251",
-  appId: "1:384949733251:web:1018d4aa99be13d8c0d8b6",
-  measurementId: "G-GWNBVYK8YL"
-};
-
-const $ = (id) => document.getElementById(id);
-const lista = $("resenas-lista");
-const msg = $("resenas-mensaje");
-let calificacion = 0;
-
-const estrellasTxt = (n) => "★".repeat(n) + "☆".repeat(5 - n);
-
-function mensaje(texto, ok = false){
-  msg.textContent = texto;
-  msg.className = texto ? (ok ? "is-ok" : "is-error") : "";
-}
-
-function mostrarVacio(texto){
-  lista.textContent = "";
-  const d = document.createElement("div");
-  d.className = "aw-review-empty";
-  d.textContent = texto;
-  lista.append(d);
-}
-
-// ---- Selector de estrellas ----
-const botones = document.querySelectorAll("#resenas-estrellas button");
-function pintar(n){
-  botones.forEach(b => b.classList.toggle("is-selected", +b.dataset.rating <= n));
-}
-botones.forEach(b => {
-  b.addEventListener("click", () => {
-    calificacion = +b.dataset.rating;
-    pintar(calificacion);
-    botones.forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.rating === calificacion)));
-  });
-  b.addEventListener("mouseenter", () => pintar(+b.dataset.rating));
-});
-$("resenas-estrellas").addEventListener("mouseleave", () => pintar(calificacion));
-
-let db = null;
-try {
-  db = getFirestore(initializeApp(firebaseConfig));
-} catch (e) {
-  console.error("Firebase no pudo iniciar:", e);
-}
-
-// ---- Cargar reseñas aprobadas ----
-async function cargar(){
-  if (!db){ mostrarVacio("Las opiniones estarán disponibles muy pronto."); return; }
-  try {
-    const snap = await getDocs(query(collection(db, "reviews"), where("approved", "==", true)));
-    const datos = snap.docs.map(d => d.data())
-      .sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
-
-    const total = datos.length;
-    const prom = total ? datos.reduce((s, r) => s + r.rating, 0) / total : 0;
-    $("resenas-promedio").textContent = prom.toFixed(1);
-    $("resenas-resumen-estrellas").textContent = estrellasTxt(Math.round(prom));
-    $("resenas-total").textContent = total + (total === 1 ? " opinión" : " opiniones");
-
-    if (!total){ mostrarVacio("Aún no hay opiniones. ¡Sé el primero en compartir la tuya!"); return; }
-
-    lista.textContent = "";
-    datos.forEach(r => {
-      const card = document.createElement("article");
-      card.className = "aw-review-card";
-
-      const head = document.createElement("div");
-      head.className = "aw-review-header";
-      const nom = document.createElement("strong");
-      nom.className = "aw-review-name";
-      nom.textContent = r.name;
-      const est = document.createElement("span");
-      est.className = "aw-review-stars";
-      est.textContent = estrellasTxt(r.rating);
-      est.setAttribute("aria-label", r.rating + " de 5 estrellas");
-      head.append(nom, est);
-
-      const txt = document.createElement("p");
-      txt.className = "aw-review-comment";
-      txt.textContent = r.comment;
-
-      const fecha = document.createElement("span");
-      fecha.className = "aw-review-date";
-      fecha.textContent = r.createdAt ? r.createdAt.toDate().toLocaleDateString("es-CO") : "";
-
-      card.append(head, txt, fecha);
-      lista.append(card);
-    });
-  } catch (e) {
-    console.error(e);
-    mostrarVacio("No pudimos cargar las opiniones en este momento.");
-  }
-}
-
-// ---- Enviar reseña ----
-$("resenas-formulario").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const name = $("resenas-nombre").value.trim();
-  const comment = $("resenas-texto").value.trim();
-
-  if ($("resenas-web").value) return; // bot
-  if (name.length < 2 || comment.length < 5 || !calificacion){
-    mensaje("Completa tu nombre, calificación y opinión (mínimo 5 caracteres)."); return;
-  }
-  if (!$("resenas-acepto").checked){ mensaje("Debes aceptar la política de datos."); return; }
-  if (!db){ mensaje("El envío de opiniones aún no está activo."); return; }
-
-  let ultima = 0;
-  try { ultima = +localStorage.getItem("ultimaResena") || 0; } catch (_) {}
-  if (Date.now() - ultima < 60000){ mensaje("Espera un minuto antes de enviar otra."); return; }
-
-  const btn = $("resenas-enviar");
-  btn.disabled = true;
-  btn.textContent = "Enviando…";
-  mensaje("");
-
-  try {
-    await addDoc(collection(db, "reviews"), {
-      name, comment, rating: calificacion, approved: false, createdAt: serverTimestamp()
-    });
-    try { localStorage.setItem("ultimaResena", String(Date.now())); } catch (_) {}
-    e.target.reset();
-    calificacion = 0;
-    pintar(0);
-    botones.forEach(x => x.setAttribute("aria-pressed", "false"));
-    mensaje("¡Gracias! Tu opinión fue enviada y se publicará tras ser revisada.", true);
-  } catch (err) {
-    console.error(err);
-    mensaje("No se pudo enviar. Inténtalo de nuevo.");
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Publicar reseña";
-  }
-});
-
-cargar();
-</script>
-  <script>
-(() => {
-  const root = document.getElementById("carousel3d");
-  if (!root) return;
- 
-  const stage   = root.querySelector(".c3d-stage");
-  const items   = Array.from(stage.querySelectorAll(".c3d-item"));
-  const n       = items.length;
-  if (!n) return;
- 
-  const info    = root.querySelector(".c3d-info");
-  const elCount = root.querySelector(".c3d-count");
-  const elTitle = root.querySelector(".c3d-title");
-  const elText  = root.querySelector(".c3d-text");
-  const elLink  = root.querySelector(".c3d-link");
-  const elLinkT = elLink.querySelector("span");
-  const dotsBox = root.querySelector(".c3d-dots");
- 
-  let pos = 0;        // posición continua (permite arrastrar con fluidez)
-  let current = 0;    // índice activo (0..n-1)
-  let stepPx = 200;   // separación entre imágenes
-  const prevD = new Array(n).fill(null);
- 
-  const mod = (a, m) => ((a % m) + m) % m;
- 
-  /* ---- Puntos ---- */
-  const dots = items.map((_, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "c3d-dot";
-    b.setAttribute("aria-label", "Ir al servicio " + (i + 1));
-    b.addEventListener("click", () => goTo(i));
-    dotsBox.appendChild(b);
-    return b;
-  });
- 
-  function measure() {
-    const w = items[0].offsetWidth || 300;
-    stepPx = w * (stage.clientWidth < 520 ? 0.52 : 0.6);
-  }
- 
-  /* ---- Dibuja cada imagen según su distancia al centro ---- */
-  function render() {
-    for (let i = 0; i < n; i++) {
-      let d = mod(i - pos, n);
-      if (d > n / 2) d -= n;
- 
-      const abs = Math.abs(d);
-      const side = Math.max(-1, Math.min(1, d));
- 
-      const x  = Math.sign(d) * (Math.min(abs, 1) * stepPx + Math.max(abs - 1, 0) * stepPx * 0.62);
-      const z  = -Math.min(abs, 2.5) * 120;
-      const ry = -side * 42;
-      const s  = 1 - Math.min(abs, 2) * 0.07;
-      const o  = abs <= 1 ? 1 - abs * 0.18 : Math.max(0, 0.82 - (abs - 1) * 0.75);
- 
-      const el = items[i];
- 
-      // Si la imagen "da la vuelta" de un lado al otro, sin animación para que no cruce volando
-      const jumped = prevD[i] !== null && Math.abs(d - prevD[i]) > n / 2;
-      if (jumped) el.style.transition = "none";
- 
-      el.style.transform =
-        "translate(-50%, -50%) translateX(" + x.toFixed(1) + "px) translateZ(" + z.toFixed(1) +
-        "px) rotateY(" + ry.toFixed(1) + "deg) scale(" + s.toFixed(3) + ")";
-      el.style.opacity = o.toFixed(3);
-      el.style.zIndex = String(100 - Math.round(abs * 10));
-      el.style.setProperty("--shade", (Math.min(abs, 1.5) * 0.45).toFixed(3));
-      el.style.pointerEvents = o < 0.05 ? "none" : "auto";
-      el.classList.toggle("is-active", abs < 0.5);
- 
-      if (jumped) {
-        void el.offsetWidth;       // fuerza el repintado
-        el.style.transition = "";
-      }
-      prevD[i] = d;
-    }
-  }
- 
-  /* ---- Actualiza el texto del servicio activo ---- */
-  function setCurrent(p) {
-    const idx = mod(p, n);
-    if (idx === current && info.dataset.ready) return;
-    current = idx;
-    info.dataset.ready = "1";
- 
-    const it = items[idx];
-    elCount.textContent = String(idx + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0");
-    elTitle.textContent = it.dataset.title || "";
-    elText.textContent  = it.dataset.text || "";
-    elLink.setAttribute("href", it.dataset.link || "servicios.html");
-    elLinkT.textContent = it.dataset.cta || "Conocer servicio";
- 
-    dots.forEach((d, i) => {
-      d.classList.toggle("is-on", i === idx);
-      d.setAttribute("aria-current", i === idx ? "true" : "false");
-    });
- 
-    info.classList.remove("swap");
-    void info.offsetWidth;
-    info.classList.add("swap");
-  }
- 
-  function snap(target) {
-    pos = Math.round(target);
-    setCurrent(pos);
-    render();
-  }
- 
-  function goTo(i) {
-    const base = Math.round(pos);
-    let diff = mod(i - base, n);
-    if (diff > n / 2) diff -= n;
-    snap(base + diff);
-  }
- 
-  const next = () => snap(Math.round(pos) + 1);
-  const prev = () => snap(Math.round(pos) - 1);
- 
-  root.querySelector(".c3d-next").addEventListener("click", next);
-  root.querySelector(".c3d-prev").addEventListener("click", prev);
- 
-  stage.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight") { e.preventDefault(); next(); }
-    if (e.key === "ArrowLeft")  { e.preventDefault(); prev(); }
-  });
- 
-  /* ---- Arrastrar con el dedo o el mouse ---- */
-  let dragging = false, startX = 0, startPos = 0, moved = 0, lastX = 0, lastT = 0, vel = 0;
- 
-  stage.addEventListener("pointerdown", e => {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    dragging = true;
-    moved = 0;
-    startX = lastX = e.clientX;
-    startPos = pos;
-    lastT = performance.now();
-    vel = 0;
-    root.classList.add("is-dragging");
-    try { stage.setPointerCapture(e.pointerId); } catch (_) {}
-  });
- 
-  stage.addEventListener("pointermove", e => {
-    if (!dragging) return;
-    const dx = e.clientX - startX;
-    moved = Math.max(moved, Math.abs(dx));
- 
-    const now = performance.now();
-    vel = (e.clientX - lastX) / Math.max(now - lastT, 1);
-    lastX = e.clientX;
-    lastT = now;
- 
-    pos = startPos - dx / stepPx;
-    render();
-  });
- 
-  function endDrag(e) {
-    if (!dragging) return;
-    dragging = false;
-    root.classList.remove("is-dragging");
- 
-    // Toque simple (sin arrastrar): si tocó una imagen lateral, la lleva al centro
-    if (moved < 8 && e.type === "pointerup") {
-      const el = document.elementFromPoint(e.clientX, e.clientY);
-      const item = el && el.closest ? el.closest(".c3d-item") : null;
-      if (item) {
-        const i = items.indexOf(item);
-        if (i > -1) { goTo(i); return; }
-      }
-    }
- 
-    if (performance.now() - lastT > 90) vel = 0;
-    const boost = Math.max(-2, Math.min(2, -vel * 220 / stepPx));
-    snap(pos + boost);
-  }
- 
-  stage.addEventListener("pointerup", endDrag);
-  stage.addEventListener("pointercancel", endDrag);
- 
-  /* ---- Inicio ---- */
-  measure();
-  root.classList.add("is-dragging");     // sin animación en la primera pintura
-  setCurrent(0);
-  render();
-  root.classList.add("is-ready");
-  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("is-dragging")));
- 
-  if ("ResizeObserver" in window) {
-    new ResizeObserver(() => { measure(); render(); }).observe(stage);
-  } else {
-    window.addEventListener("resize", () => { measure(); render(); }, { passive: true });
-  }
-})();
-</script>
+  
 <!-- CARRUSEL QR -->
-<script>
-(() => {
-  const root = document.getElementById("carrusel-qr-3d");
-  if (!root) return;
 
-  const cards = Array.from(root.querySelectorAll(".c3d-card-qr"));
-  const dotsBox = root.querySelector(".c3d-dots-qr");
-  const n = cards.length;
-  if (!n) return;
-
-  let idx = 0;
-
-  const dots = cards.map((_, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "c3d-dot-qr";
-    b.setAttribute("aria-label", "Ir al proyecto " + (i + 1));
-    b.addEventListener("click", () => go(i));
-    dotsBox.appendChild(b);
-    return b;
-  });
-
-  function render() {
-    cards.forEach((c, i) => {
-      c.classList.remove("active", "left-off", "right-off");
-      if (i === idx) c.classList.add("active");
-      else if (i < idx) c.classList.add("left-off");
-      else c.classList.add("right-off");
-    });
-    dots.forEach((d, i) => d.classList.toggle("active", i === idx));
-  }
-
-  function go(i) { idx = (i + n) % n; render(); }
-
-  root.querySelector(".c3d-next-qr").addEventListener("click", () => go(idx + 1));
-  root.querySelector(".c3d-prev-qr").addEventListener("click", () => go(idx - 1));
-
-  // Deslizar con el dedo
-  let sx = 0;
-  root.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
-  root.addEventListener("touchend", e => {
-    const dx = e.changedTouches[0].clientX - sx;
-    if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
-  }, { passive: true });
-
-  render();
-})();
-</script>
 
      <script src="js/christmas.js?v=1" defer></script>
 </body>
