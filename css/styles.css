@@ -1074,18 +1074,35 @@ section::before {
 .portfolio-visual {
     position: relative;
     min-height: 270px;
+    aspect-ratio: 16 / 10;
     display: grid;
     place-items: center;
     overflow: hidden;
 }
 
+.portfolio-visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .portfolio-visual span {
-    position: relative;
+    position: absolute;
     z-index: 2;
-    font-family: "Orbitron", sans-serif;
-    font-size: 32px;
-    color: rgba(255,255,255,.85);
-    text-shadow: 0 0 20px rgba(0,242,254,.5);
+    top: 14px;
+    left: 14px;
+    padding: 7px 10px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 999px;
+    background: rgba(8,13,24,.78);
+    color: #f8fafc;
+    font-family: "Inter", sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-shadow: none;
 }
 
 .portfolio-blue   { background: radial-gradient(circle at center, rgba(0,242,254,.18), transparent 55%), #071115; }
@@ -1105,7 +1122,9 @@ section::before {
     background-image: linear-gradient(115deg, transparent 48%, rgba(255,255,255,.08) 49%, transparent 50%);
     background-size: 80px 80px;
     transform: rotate(10deg);
-    opacity: .5;
+    z-index: 1;
+    opacity: .10;
+    pointer-events: none;
 }
 
 .portfolio-info { padding: 28px; }
@@ -2969,7 +2988,15 @@ section::before,
         radial-gradient(ellipse at 50% 38%, rgba(0,242,254,.11), transparent 38%),
         radial-gradient(ellipse at 85% 75%, rgba(121,40,202,.08), transparent 35%),
         linear-gradient(145deg, rgba(15,23,42,.98), rgba(8,13,24,.98));
-    animation: welcome-dismiss .5s ease 2.8s forwards;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .65s ease, visibility .65s ease;
+}
+
+.welcome-intro.is-closing {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .welcome-intro__content {
@@ -3001,12 +3028,22 @@ section::before,
 
 .welcome-intro__tagline {
     margin: 0;
-    color: #aab8ca;
-    font-size: 11px;
-    letter-spacing: .26em;
-    text-transform: uppercase;
+    color: #e2eaf4;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .08em;
     opacity: 0;
     animation: welcome-text-in .55s ease .55s forwards;
+}
+
+.welcome-intro__subtitle {
+    margin: -11px 0 0;
+    color: #91a1b6;
+    font-size: 10px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: welcome-text-in .55s ease .72s forwards;
 }
 
 .welcome-intro__sound {
@@ -3041,12 +3078,8 @@ section::before,
     to { opacity: 1; transform: translateY(0) scale(1); }
 }
 @keyframes welcome-text-in { to { opacity: 1; } }
-@keyframes welcome-dismiss {
-    to { opacity: 0; visibility: hidden; pointer-events: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .welcome-intro { animation-delay: .8s; animation-duration: .2s; }
+    .welcome-intro { transition-duration: .2s; }
     .welcome-intro__logo, .welcome-intro__tagline, .welcome-intro__sound {
         animation-duration: .01ms;
         animation-delay: 0ms;

@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
         element.textContent = new Date().getFullYear();
     });
 
-    /* BIENVENIDA: se muestra una vez por sesión; el sonido solo tras tocar */
+    /* BIENVENIDA: voz automática cuando el navegador la permite */
     const welcomeIntro = document.getElementById("welcome-intro");
     const welcomeSound = document.getElementById("welcome-sound");
 
@@ -32,39 +32,119 @@ document.addEventListener("DOMContentLoaded", () => {
         if (alreadyShown) {
             welcomeIntro.remove();
         } else {
-            window.setTimeout(() => welcomeIntro.remove(), 3400);
+            const speech = window.speechSynthesis;
+            const SpeechUtterance = window.SpeechSynthesisUtterance;
+            let closing = false;
+            let fallbackTimer;
+
+            const closeWelcome = () => {
+                if (closing) return;
+                closing = true;
+                window.clearTimeout(fallbackTimer);
+                if (speech && speech.speaking) speech.cancel();
+                welcomeIntro.classList.add("is-closing");
+                window.setTimeout(() => welcomeIntro.remove(), 700);
+            };
+
+            const playSpatialChime = () => {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+
+                try {
+                    const audioContext = new AudioContextClass();
+                    const now = audioContext.currentTime;
+                    const notes = [
+                        [659.25, 0, -0.9, 0.9],
+                        [880, 0.14, 0.9, -0.9]
+                    ];
+
+                    notes.forEach(([frequency, offset, panStart, panEnd]) => {
+                        const oscillator = audioContext.createOscillator();
+                        const gain = audioContext.createGain();
+                        const panner = audioContext.createStereoPanner();
+                        const start = now + offset;
+
+                        oscillator.type = "sine";
+                        oscillator.frequency.setValueAtTime(frequency, start);
+                        gain.gain.setValueAtTime(0.0001, start);
+                        gain.gain.exponentialRampToValueAtTime(0.055, start + 0.025);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.34);
+                        panner.pan.setValueAtTime(panStart, start);
+                        panner.pan.linearRampToValueAtTime(panEnd, start + 0.34);
+                        oscillator.connect(gain);
+                        gain.connect(panner);
+                        panner.connect(audioContext.destination);
+                        oscillator.start(start);
+                        oscillator.stop(start + 0.36);
+                    });
+
+                    audioContext.resume().catch(() => {});
+                    window.setTimeout(() => audioContext.close(), 850);
+                } catch (_) {}
+            };
+
+            const speakWelcome = (playChime) => {
+                if (!speech || !SpeechUtterance) {
+                    if (playChime) playSpatialChime();
+                    if (welcomeSound) {
+                        welcomeSound.querySelector("span").textContent = "Voz no disponible";
+                    }
+                    return;
+                }
+
+                speech.cancel();
+                const greeting = new SpeechUtterance(
+                    "Bienvenido a ALLWEB. Tu presencia digital empieza aquí."
+                );
+                greeting.lang = "es-CO";
+                greeting.rate = 0.94;
+                greeting.pitch = 1.04;
+                greeting.volume = 0.9;
+
+                const voices = speech.getVoices();
+                const spanishVoice = voices.find(voice => /^es-CO$/i.test(voice.lang))
+                    || voices.find(voice => /^es[-_]/i.test(voice.lang) && /female|mujer|sofia|paulina|monica|helena/i.test(voice.name))
+                    || voices.find(voice => /^es[-_]/i.test(voice.lang));
+                if (spanishVoice) greeting.voice = spanishVoice;
+
+                greeting.onstart = () => {
+                    if (!playChime) playSpatialChime();
+                    if (welcomeSound) {
+                        welcomeSound.classList.add("is-active");
+                        welcomeSound.querySelector("span").textContent = "Escuchar de nuevo";
+                    }
+                };
+                greeting.onend = closeWelcome;
+                greeting.onerror = event => {
+                    if (event.error === "not-allowed" || event.error === "audio-busy") {
+                        if (welcomeSound) {
+                            welcomeSound.querySelector("span").textContent = "Toca para escuchar";
+                        }
+                    }
+                };
+
+                if (playChime) playSpatialChime();
+                try {
+                    speech.speak(greeting);
+                } catch (_) {
+                    if (welcomeSound) {
+                        welcomeSound.querySelector("span").textContent = "Toca para escuchar";
+                    }
+                }
+            };
+
+            fallbackTimer = window.setTimeout(closeWelcome, 7000);
+            speakWelcome(false);
+
+            if (welcomeSound) {
+                welcomeSound.addEventListener("click", () => {
+                    window.clearTimeout(fallbackTimer);
+                    fallbackTimer = window.setTimeout(closeWelcome, 9000);
+                    welcomeSound.setAttribute("aria-pressed", "true");
+                    speakWelcome(true);
+                });
+            }
         }
-    }
-
-    if (welcomeSound) {
-        welcomeSound.addEventListener("click", () => {
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            if (!AudioContextClass) return;
-
-            const audioContext = new AudioContextClass();
-            const now = audioContext.currentTime;
-
-            [[659.25, 0], [880, 0.13]].forEach(([frequency, offset]) => {
-                const oscillator = audioContext.createOscillator();
-                const gain = audioContext.createGain();
-                const start = now + offset;
-
-                oscillator.type = "sine";
-                oscillator.frequency.setValueAtTime(frequency, start);
-                gain.gain.setValueAtTime(0.0001, start);
-                gain.gain.exponentialRampToValueAtTime(0.075, start + 0.025);
-                gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.24);
-                oscillator.connect(gain);
-                gain.connect(audioContext.destination);
-                oscillator.start(start);
-                oscillator.stop(start + 0.26);
-            });
-
-            welcomeSound.classList.add("is-active");
-            welcomeSound.setAttribute("aria-pressed", "true");
-            welcomeSound.querySelector("span").textContent = "Sonido activado";
-            window.setTimeout(() => audioContext.close(), 700);
-        }, { once: true });
     }
 
     /* 2. MENÚ MÓVIL */
