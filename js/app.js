@@ -17,9 +17,8 @@ document.addEventListener("DOMContentLoaded", () => {
         element.textContent = new Date().getFullYear();
     });
 
-    /* BIENVENIDA: voz natural si el navegador la permite; audio espacial como respaldo */
+    /* INTRO VISUAL: breve, silenciosa y respetuosa con la reproducción automática */
     const welcomeIntro = document.getElementById("welcome-intro");
-
     if (welcomeIntro) {
         let alreadyShown = false;
         try {
@@ -30,162 +29,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (alreadyShown) {
             welcomeIntro.remove();
         } else {
-            const speech = window.speechSynthesis;
-            const SpeechUtterance = window.SpeechSynthesisUtterance;
-            let closing = false;
-            let speechStarted = false;
-            let fallbackUsed = false;
-            let audioBlocked = false;
-            let fallbackTimer;
-            let retryTimer;
-
-            const removeFallbackListeners = () => {
-                document.removeEventListener("pointerdown", startOnInteraction, true);
-                document.removeEventListener("keydown", startOnInteraction, true);
-            };
-
-            const closeWelcome = () => {
-                if (closing) return;
-                closing = true;
-                window.clearTimeout(fallbackTimer);
-                window.clearTimeout(retryTimer);
-                removeFallbackListeners();
-                if (speech && speech.speaking) speech.cancel();
+            window.setTimeout(() => {
                 welcomeIntro.classList.add("is-closing");
                 window.setTimeout(() => welcomeIntro.remove(), 700);
-            };
-
-            const playSpatialChime = () => {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (!AudioContextClass || closing) return;
-
-                try {
-                    const audioContext = new AudioContextClass();
-                    const master = audioContext.createGain();
-                    const filter = audioContext.createBiquadFilter();
-                    const delay = audioContext.createDelay(0.4);
-                    const feedback = audioContext.createGain();
-                    const wet = audioContext.createGain();
-                    const now = audioContext.currentTime;
-                    filter.type = "lowpass";
-                    filter.frequency.value = 3200;
-                    master.gain.value = 0.62;
-                    delay.delayTime.value = 0.16;
-                    feedback.gain.value = 0.12;
-                    wet.gain.value = 0.16;
-                    filter.connect(master);
-                    filter.connect(delay);
-                    delay.connect(feedback);
-                    feedback.connect(delay);
-                    delay.connect(wet);
-                    wet.connect(master);
-                    master.connect(audioContext.destination);
-
-                    const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 523.25];
-                    notes.forEach((frequency, index) => {
-                        const start = now + index * 0.39;
-                        const oscillator = audioContext.createOscillator();
-                        const envelope = audioContext.createGain();
-                        const panner = audioContext.createStereoPanner();
-                        oscillator.type = index === 3 ? "sine" : "triangle";
-                        oscillator.frequency.setValueAtTime(frequency, start);
-                        envelope.gain.setValueAtTime(0.0001, start);
-                        envelope.gain.exponentialRampToValueAtTime(0.045, start + 0.055);
-                        envelope.gain.exponentialRampToValueAtTime(0.0001, start + 0.52);
-                        panner.pan.setValueAtTime(index % 2 ? 0.9 : -0.9, start);
-                        panner.pan.linearRampToValueAtTime(index % 2 ? -0.9 : 0.9, start + 0.52);
-                        oscillator.connect(envelope);
-                        envelope.connect(panner);
-                        panner.connect(filter);
-                        oscillator.start(start);
-                        oscillator.stop(start + 0.55);
-                    });
-
-                    audioBlocked = audioContext.state !== "running";
-                    audioContext.resume().then(() => {
-                        if (audioContext.state === "running") {
-                            audioBlocked = false;
-                            removeFallbackListeners();
-                        }
-                    }).catch(() => { audioBlocked = true; });
-                    window.setTimeout(() => audioContext.close().catch(() => {}), 3900);
-                    window.clearTimeout(fallbackTimer);
-                    fallbackTimer = window.setTimeout(closeWelcome, audioBlocked ? 10000 : 4200);
-                } catch (_) {}
-            };
-
-            const speakWelcome = () => {
-                if (!speech || !SpeechUtterance) {
-                    playSpatialChime();
-                    return;
-                }
-
-                speech.cancel();
-                const greeting = new SpeechUtterance(
-                    "Bienvenidos a ALLWEB. Somos desarrolladores web de confianza. Creamos páginas profesionales para impulsar tu negocio."
-                );
-                greeting.lang = "es-CO";
-                greeting.rate = 0.94;
-                greeting.pitch = 1.04;
-                greeting.volume = 0.9;
-
-                const voices = speech.getVoices();
-                const spanishVoice = voices.find(voice => /^es-CO$/i.test(voice.lang))
-                    || voices.find(voice => /^es[-_]/i.test(voice.lang) && /female|mujer|sofia|paulina|monica|helena/i.test(voice.name))
-                    || voices.find(voice => /^es[-_]/i.test(voice.lang));
-                if (spanishVoice) greeting.voice = spanishVoice;
-
-                greeting.onstart = () => {
-                    speechStarted = true;
-                    removeFallbackListeners();
-                    window.clearTimeout(retryTimer);
-                };
-                greeting.onend = closeWelcome;
-                greeting.onerror = () => {
-                    if (!speechStarted && !fallbackUsed) {
-                        fallbackUsed = true;
-                        playSpatialChime();
-                    }
-                };
-
-                try {
-                    speech.speak(greeting);
-                    retryTimer = window.setTimeout(() => {
-                        if (!speechStarted && !fallbackUsed) {
-                            fallbackUsed = true;
-                            playSpatialChime();
-                        }
-                    }, 1800);
-                } catch (_) {
-                    if (!fallbackUsed) {
-                        fallbackUsed = true;
-                        playSpatialChime();
-                    }
-                }
-            };
-
-            const startOnInteraction = () => {
-                if (speechStarted || closing) return;
-                if (fallbackUsed) {
-                    if (audioBlocked) {
-                        fallbackUsed = false;
-                        playSpatialChime();
-                    }
-                    return;
-                }
-                window.clearTimeout(retryTimer);
-                if (!speech || !SpeechUtterance) {
-                    fallbackUsed = true;
-                    playSpatialChime();
-                    return;
-                }
-                speakWelcome();
-            };
-
-            document.addEventListener("pointerdown", startOnInteraction, true);
-            document.addEventListener("keydown", startOnInteraction, true);
-            fallbackTimer = window.setTimeout(closeWelcome, 10000);
-            speakWelcome();
+            }, 1600);
         }
     }
 
