@@ -159,14 +159,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    /* Botones de la oferta de lanzamiento */
+    /* Botón de cotización en la página de precios */
     document.querySelectorAll(".offer-whatsapp").forEach(button => {
         button.addEventListener("click", event => {
             event.preventDefault();
 
             openWhatsApp(
-                "Hola ALLWEB, quiero consultar la promoción de lanzamiento " +
-                "del 50% de descuento para crear mi página web."
+                 "Hola ALLWEB, quiero solicitar una cotización para crear mi página web. Mi negocio es:"
             );
         });
     });
