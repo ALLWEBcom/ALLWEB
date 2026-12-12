@@ -17,9 +17,8 @@ document.addEventListener("DOMContentLoaded", () => {
         element.textContent = new Date().getFullYear();
     });
 
-    /* BIENVENIDA: voz automática cuando el navegador la permite */
+    /* BIENVENIDA: voz automática con respaldo en la primera interacción */
     const welcomeIntro = document.getElementById("welcome-intro");
-    const welcomeSound = document.getElementById("welcome-sound");
 
     if (welcomeIntro) {
         let alreadyShown = false;
@@ -35,12 +34,20 @@ document.addEventListener("DOMContentLoaded", () => {
             const speech = window.speechSynthesis;
             const SpeechUtterance = window.SpeechSynthesisUtterance;
             let closing = false;
+            let speechStarted = false;
+            let fallbackUsed = false;
             let fallbackTimer;
+
+            const removeFallbackListeners = () => {
+                document.removeEventListener("pointerdown", startOnInteraction, true);
+                document.removeEventListener("keydown", startOnInteraction, true);
+            };
 
             const closeWelcome = () => {
                 if (closing) return;
                 closing = true;
                 window.clearTimeout(fallbackTimer);
+                removeFallbackListeners();
                 if (speech && speech.speaking) speech.cancel();
                 welcomeIntro.classList.add("is-closing");
                 window.setTimeout(() => welcomeIntro.remove(), 700);
@@ -83,18 +90,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 } catch (_) {}
             };
 
-            const speakWelcome = (playChime) => {
-                if (!speech || !SpeechUtterance) {
-                    if (playChime) playSpatialChime();
-                    if (welcomeSound) {
-                        welcomeSound.querySelector("span").textContent = "Voz no disponible";
-                    }
-                    return;
-                }
+            const speakWelcome = () => {
+                if (!speech || !SpeechUtterance) return;
 
                 speech.cancel();
                 const greeting = new SpeechUtterance(
-                    "Bienvenido a ALLWEB. Tu presencia digital empieza aquí."
+                    "Bienvenidos a ALLWEB. Somos desarrolladores web de confianza. Creamos páginas profesionales para impulsar tu negocio."
                 );
                 greeting.lang = "es-CO";
                 greeting.rate = 0.94;
@@ -108,42 +109,32 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (spanishVoice) greeting.voice = spanishVoice;
 
                 greeting.onstart = () => {
-                    if (!playChime) playSpatialChime();
-                    if (welcomeSound) {
-                        welcomeSound.classList.add("is-active");
-                        welcomeSound.querySelector("span").textContent = "Escuchar de nuevo";
-                    }
+                    speechStarted = true;
+                    removeFallbackListeners();
                 };
                 greeting.onend = closeWelcome;
-                greeting.onerror = event => {
-                    if (event.error === "not-allowed" || event.error === "audio-busy") {
-                        if (welcomeSound) {
-                            welcomeSound.querySelector("span").textContent = "Toca para escuchar";
-                        }
-                    }
-                };
+                greeting.onerror = () => {};
 
-                if (playChime) playSpatialChime();
                 try {
                     speech.speak(greeting);
-                } catch (_) {
-                    if (welcomeSound) {
-                        welcomeSound.querySelector("span").textContent = "Toca para escuchar";
-                    }
-                }
+                } catch (_) {}
             };
 
-            fallbackTimer = window.setTimeout(closeWelcome, 7000);
-            speakWelcome(false);
+            const startOnInteraction = () => {
+                if (fallbackUsed || speechStarted || closing) return;
+                fallbackUsed = true;
+                window.clearTimeout(fallbackTimer);
+                playSpatialChime();
+                speakWelcome();
+                fallbackTimer = window.setTimeout(closeWelcome, 10000);
+            };
 
-            if (welcomeSound) {
-                welcomeSound.addEventListener("click", () => {
-                    window.clearTimeout(fallbackTimer);
-                    fallbackTimer = window.setTimeout(closeWelcome, 9000);
-                    welcomeSound.setAttribute("aria-pressed", "true");
-                    speakWelcome(true);
-                });
-            }
+            document.addEventListener("pointerdown", startOnInteraction, true);
+            document.addEventListener("keydown", startOnInteraction, true);
+
+            fallbackTimer = window.setTimeout(closeWelcome, 10000);
+            playSpatialChime();
+            speakWelcome();
         }
     }
 
