@@ -38,6 +38,67 @@
 .demo-store-link .btn { white-space:nowrap; }
 @media(max-width:650px){.demo-store-link{grid-template-columns:1fr}.demo-store-link .btn{width:100%;justify-content:center}}
 </style>
+<style>
+.project-progress-section {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(0,242,254,.12);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  background:
+    radial-gradient(ellipse at 86% 12%, rgba(0,242,254,.09), transparent 34%),
+    linear-gradient(140deg, rgba(8,16,31,.98), rgba(5,8,16,.98));
+}
+.project-progress-intro { max-width: 800px; margin: 0 auto 42px; text-align: center; }
+.project-progress-intro h2 { margin: 16px 0 14px; }
+.project-progress-intro p { max-width: 690px; margin: 0 auto; color: var(--muted, #aab4c4); line-height: 1.75; }
+.project-progress-layout { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(320px,.85fr); gap: 28px; align-items: stretch; }
+.project-progress-steps { display: grid; gap: 14px; }
+.project-progress-step {
+  display: grid; grid-template-columns: 54px 1fr; gap: 17px; align-items: start;
+  padding: 23px 24px; border: 1px solid rgba(255,255,255,.09); border-radius: 16px;
+  background: linear-gradient(120deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+}
+.project-progress-number {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px;
+  color: #07121b; background: linear-gradient(135deg,#00f2fe,#42c7d7); font-weight: 800;
+  box-shadow: 0 7px 24px rgba(0,242,254,.16);
+}
+.project-progress-step h3 { margin: 1px 0 6px; font-size: 17px; }
+.project-progress-step p { margin: 0; color: var(--muted, #aab4c4); font-size: 14px; line-height: 1.65; }
+.project-quote-card {
+  display: flex; flex-direction: column; padding: 28px; border: 1px solid rgba(0,242,254,.22);
+  border-radius: 20px; background: linear-gradient(155deg, rgba(17,34,54,.96), rgba(8,16,29,.96));
+  box-shadow: 0 22px 60px rgba(0,0,0,.24);
+}
+.project-quote-eyebrow { color: #00dce9; font-size: 11px; font-weight: 800; letter-spacing: .14em; }
+.project-quote-card h3 { margin: 12px 0 8px; font-size: 23px; }
+.project-quote-card > p { margin: 0 0 19px; color: var(--muted, #aab4c4); font-size: 14px; line-height: 1.65; }
+.project-quote-summary { padding: 16px; border: 1px solid rgba(255,255,255,.09); border-radius: 13px; background: rgba(0,0,0,.16); }
+.project-quote-row { display: flex; justify-content: space-between; gap: 14px; color: #e9eff7; font-size: 13px; }
+.project-quote-row + .project-quote-row { margin-top: 11px; }
+.project-quote-row strong { color: #00e5ef; text-align: right; }
+.project-quote-note { display: block; margin: 12px 0 16px; color: #9eafc2; font-size: 11px; line-height: 1.55; }
+.project-domain-toggle {
+  width: 100%; margin: auto 0 12px; padding: 12px 15px; border: 1px solid rgba(0,242,254,.42);
+  border-radius: 11px; color: #dffbff; background: rgba(0,242,254,.07); font: inherit; font-size: 13px;
+  font-weight: 700; cursor: pointer; transition: background .2s ease, transform .2s ease;
+}
+.project-domain-toggle:hover { background: rgba(0,242,254,.14); transform: translateY(-1px); }
+.project-domain-toggle[aria-pressed="true"] { border-color: rgba(79,220,160,.5); color: #c8ffe8; background: rgba(79,220,160,.09); }
+.project-quote-card .btn { width: 100%; justify-content: center; }
+.project-quote-disclaimer { margin: 12px 0 0 !important; color: #91a2b7 !important; font-size: 11px !important; text-align: center; }
+#project-domain-line[hidden] { display: none; }
+@media (max-width: 800px) {
+  .project-progress-layout { grid-template-columns: 1fr; }
+  .project-progress-intro { margin-bottom: 30px; }
+  .project-quote-card { padding: 22px; }
+}
+@media (max-width: 480px) {
+  .project-progress-step { grid-template-columns: 44px 1fr; gap: 12px; padding: 18px 16px; }
+  .project-progress-number { width: 40px; height: 40px; border-radius: 12px; }
+  .project-quote-row { font-size: 12px; }
+}
+</style>
 </head>
 <body>
 
@@ -176,7 +237,54 @@
 
 
 
-  <!-- PORTAFOLIO TRANSPARENTE -->
+  <!-- SEGUIMIENTO DEL PROYECTO Y COTIZACIÓN -->
+<section class="section project-progress-section" aria-labelledby="project-progress-title">
+  <div class="section-container">
+    <div class="project-progress-intro">
+      <div class="section-tag"><span></span> ACOMPAÑAMIENTO ALLWEB</div>
+      <h2 id="project-progress-title">Tu página avanza <span>contigo.</span></h2>
+      <p>Te compartimos los avances para que los revises con nuestro equipo. Puedes proponer ajustes y sumar ideas antes de publicar; si algo amplía el alcance, te confirmamos el valor primero.</p>
+    </div>
+
+    <div class="project-progress-layout">
+      <div class="project-progress-steps" aria-label="Etapas de desarrollo de tu página">
+        <article class="project-progress-step">
+          <span class="project-progress-number">01</span>
+          <div><h3>Acordamos el plan</h3><p>Definimos juntos qué necesita tu negocio, qué incluye el proyecto y cuánto cuesta.</p></div>
+        </article>
+        <article class="project-progress-step">
+          <span class="project-progress-number">02</span>
+          <div><h3>Revisas el avance</h3><p>Te mostramos cómo va tomando forma tu página y recibimos tus observaciones durante el proceso.</p></div>
+        </article>
+        <article class="project-progress-step">
+          <span class="project-progress-number">03</span>
+          <div><h3>Ajustamos y publicamos</h3><p>Revisamos los cambios acordados contigo y dejamos el sitio listo para salir en línea.</p></div>
+        </article>
+      </div>
+
+      <aside class="project-quote-card" aria-label="Cotización de página web y dominio">
+        <span class="project-quote-eyebrow">COTIZACIÓN A TU MEDIDA</span>
+        <h3>¿Necesitas un dominio?</h3>
+        <p>Añádelo a tu solicitud y revisamos contigo la extensión y disponibilidad antes de confirmar el precio.</p>
+        <div class="project-quote-summary" aria-live="polite">
+          <div class="project-quote-row"><span>Diseño de página web</span><strong>Desde $200.000 COP*</strong></div>
+          <div class="project-quote-row" id="project-domain-line" hidden><span>Dominio</span><strong>Valor por confirmar</strong></div>
+        </div>
+        <small class="project-quote-note">*El precio final depende del alcance acordado. El dominio varía según extensión y disponibilidad.</small>
+        <button class="project-domain-toggle" id="project-domain-toggle" type="button" aria-pressed="false" aria-controls="project-domain-line project-domain-status">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i> Añadir dominio a la cotización
+        </button>
+        <p class="project-domain-status" id="project-domain-status" aria-live="polite">Confirmaremos disponibilidad y precio antes de cualquier pago.</p>
+        <a class="btn btn-whatsapp" id="project-quote-button" href="https://wa.me/573042753303?text=Hola%20ALLWEB%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web.">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Solicitar cotización por WhatsApp
+        </a>
+        <p class="project-quote-disclaimer">Esta solicitud no genera cobros automáticos.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAFOLIO TRANSPARENTE -->
 <section class="section section-dark" id="demostraciones">
   <div class="section-container">
     <div class="section-heading centered">
