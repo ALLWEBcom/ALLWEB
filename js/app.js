@@ -17,12 +17,11 @@ document.addEventListener("DOMContentLoaded", () => {
         element.textContent = new Date().getFullYear();
     });
 
-    /* BIENVENIDA: voz automática con respaldo en la primera interacción */
+    /* BIENVENIDA: voz natural si el navegador la permite; audio espacial como respaldo */
     const welcomeIntro = document.getElementById("welcome-intro");
 
     if (welcomeIntro) {
         let alreadyShown = false;
-
         try {
             alreadyShown = sessionStorage.getItem("allweb-welcome-shown") === "1";
             if (!alreadyShown) sessionStorage.setItem("allweb-welcome-shown", "1");
@@ -36,7 +35,9 @@ document.addEventListener("DOMContentLoaded", () => {
             let closing = false;
             let speechStarted = false;
             let fallbackUsed = false;
+            let audioBlocked = false;
             let fallbackTimer;
+            let retryTimer;
 
             const removeFallbackListeners = () => {
                 document.removeEventListener("pointerdown", startOnInteraction, true);
@@ -47,6 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (closing) return;
                 closing = true;
                 window.clearTimeout(fallbackTimer);
+                window.clearTimeout(retryTimer);
                 removeFallbackListeners();
                 if (speech && speech.speaking) speech.cancel();
                 welcomeIntro.classList.add("is-closing");
@@ -55,43 +57,68 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const playSpatialChime = () => {
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (!AudioContextClass) return;
+                if (!AudioContextClass || closing) return;
 
                 try {
                     const audioContext = new AudioContextClass();
+                    const master = audioContext.createGain();
+                    const filter = audioContext.createBiquadFilter();
+                    const delay = audioContext.createDelay(0.4);
+                    const feedback = audioContext.createGain();
+                    const wet = audioContext.createGain();
                     const now = audioContext.currentTime;
-                    const notes = [
-                        [659.25, 0, -0.9, 0.9],
-                        [880, 0.14, 0.9, -0.9]
-                    ];
+                    filter.type = "lowpass";
+                    filter.frequency.value = 3200;
+                    master.gain.value = 0.62;
+                    delay.delayTime.value = 0.16;
+                    feedback.gain.value = 0.12;
+                    wet.gain.value = 0.16;
+                    filter.connect(master);
+                    filter.connect(delay);
+                    delay.connect(feedback);
+                    feedback.connect(delay);
+                    delay.connect(wet);
+                    wet.connect(master);
+                    master.connect(audioContext.destination);
 
-                    notes.forEach(([frequency, offset, panStart, panEnd]) => {
+                    const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 523.25];
+                    notes.forEach((frequency, index) => {
+                        const start = now + index * 0.39;
                         const oscillator = audioContext.createOscillator();
-                        const gain = audioContext.createGain();
+                        const envelope = audioContext.createGain();
                         const panner = audioContext.createStereoPanner();
-                        const start = now + offset;
-
-                        oscillator.type = "sine";
+                        oscillator.type = index === 3 ? "sine" : "triangle";
                         oscillator.frequency.setValueAtTime(frequency, start);
-                        gain.gain.setValueAtTime(0.0001, start);
-                        gain.gain.exponentialRampToValueAtTime(0.055, start + 0.025);
-                        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.34);
-                        panner.pan.setValueAtTime(panStart, start);
-                        panner.pan.linearRampToValueAtTime(panEnd, start + 0.34);
-                        oscillator.connect(gain);
-                        gain.connect(panner);
-                        panner.connect(audioContext.destination);
+                        envelope.gain.setValueAtTime(0.0001, start);
+                        envelope.gain.exponentialRampToValueAtTime(0.045, start + 0.055);
+                        envelope.gain.exponentialRampToValueAtTime(0.0001, start + 0.52);
+                        panner.pan.setValueAtTime(index % 2 ? 0.9 : -0.9, start);
+                        panner.pan.linearRampToValueAtTime(index % 2 ? -0.9 : 0.9, start + 0.52);
+                        oscillator.connect(envelope);
+                        envelope.connect(panner);
+                        panner.connect(filter);
                         oscillator.start(start);
-                        oscillator.stop(start + 0.36);
+                        oscillator.stop(start + 0.55);
                     });
 
-                    audioContext.resume().catch(() => {});
-                    window.setTimeout(() => audioContext.close(), 850);
+                    audioBlocked = audioContext.state !== "running";
+                    audioContext.resume().then(() => {
+                        if (audioContext.state === "running") {
+                            audioBlocked = false;
+                            removeFallbackListeners();
+                        }
+                    }).catch(() => { audioBlocked = true; });
+                    window.setTimeout(() => audioContext.close().catch(() => {}), 3900);
+                    window.clearTimeout(fallbackTimer);
+                    fallbackTimer = window.setTimeout(closeWelcome, audioBlocked ? 10000 : 4200);
                 } catch (_) {}
             };
 
             const speakWelcome = () => {
-                if (!speech || !SpeechUtterance) return;
+                if (!speech || !SpeechUtterance) {
+                    playSpatialChime();
+                    return;
+                }
 
                 speech.cancel();
                 const greeting = new SpeechUtterance(
@@ -111,29 +138,53 @@ document.addEventListener("DOMContentLoaded", () => {
                 greeting.onstart = () => {
                     speechStarted = true;
                     removeFallbackListeners();
+                    window.clearTimeout(retryTimer);
                 };
                 greeting.onend = closeWelcome;
-                greeting.onerror = () => {};
+                greeting.onerror = () => {
+                    if (!speechStarted && !fallbackUsed) {
+                        fallbackUsed = true;
+                        playSpatialChime();
+                    }
+                };
 
                 try {
                     speech.speak(greeting);
-                } catch (_) {}
+                    retryTimer = window.setTimeout(() => {
+                        if (!speechStarted && !fallbackUsed) {
+                            fallbackUsed = true;
+                            playSpatialChime();
+                        }
+                    }, 1800);
+                } catch (_) {
+                    if (!fallbackUsed) {
+                        fallbackUsed = true;
+                        playSpatialChime();
+                    }
+                }
             };
 
             const startOnInteraction = () => {
-                if (fallbackUsed || speechStarted || closing) return;
-                fallbackUsed = true;
-                window.clearTimeout(fallbackTimer);
-                playSpatialChime();
+                if (speechStarted || closing) return;
+                if (fallbackUsed) {
+                    if (audioBlocked) {
+                        fallbackUsed = false;
+                        playSpatialChime();
+                    }
+                    return;
+                }
+                window.clearTimeout(retryTimer);
+                if (!speech || !SpeechUtterance) {
+                    fallbackUsed = true;
+                    playSpatialChime();
+                    return;
+                }
                 speakWelcome();
-                fallbackTimer = window.setTimeout(closeWelcome, 10000);
             };
 
             document.addEventListener("pointerdown", startOnInteraction, true);
             document.addEventListener("keydown", startOnInteraction, true);
-
             fallbackTimer = window.setTimeout(closeWelcome, 10000);
-            playSpatialChime();
             speakWelcome();
         }
     }

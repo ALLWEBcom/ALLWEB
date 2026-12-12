@@ -10,18 +10,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="css/styles.css?v=11">
+  <link rel="stylesheet" href="css/styles.css?v=12">
 
   <style>
   @media (min-width: 901px) {
-    .site-header .site-nav {
-      position: relative; top: auto; right: auto; left: auto; transform: none;
-      width: auto; height: 70px; padding: 0 22px; justify-content: center;
-      align-items: center; background: rgba(10, 14, 26, .92);
-      border: 1px solid rgba(255, 255, 255, .09); border-radius: 10px;
-      box-shadow: 0 15px 25px rgba(0, 0, 0, .2);
-    }
+    .site-header .site-nav { position:relative; top:auto; right:auto; left:auto; transform:none; width:auto; height:70px; padding:0 22px; justify-content:center; align-items:center; background:rgba(10,14,26,.92); border:1px solid rgba(255,255,255,.09); border-radius:10px; box-shadow:0 15px 25px rgba(0,0,0,.2); }
   }
+  .service-offerings { margin-top: 42px; }
+  .service-offerings h3 { margin: 0 0 18px; font-family: "Orbitron", sans-serif; font-size: clamp(21px,3vw,27px); }
+  .service-addon-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  .service-addon { padding:22px; border:1px solid var(--border); border-radius:16px; background:rgba(255,255,255,.035); }
+  .service-addon i { color:var(--cyan); font-size:20px; margin-bottom:14px; }
+  .service-addon h4 { margin:0 0 8px; font-size:16px; }
+  .service-addon p { margin:0; color:var(--muted); font-size:14px; line-height:1.65; }
+  .service-process { margin-top:56px; padding:clamp(22px,4vw,38px); border:1px solid var(--border); border-radius:20px; background:linear-gradient(135deg,rgba(0,242,254,.06),rgba(121,40,202,.05)); }
+  .service-process h3 { margin:0 0 24px; font-family:"Orbitron",sans-serif; font-size:clamp(21px,3vw,27px); }
+  .service-process-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+  .service-process-step span { display:block; color:var(--cyan); font:600 12px "Orbitron",sans-serif; letter-spacing:.12em; margin-bottom:9px; }
+  .service-process-step h4 { margin:0 0 7px; }
+  .service-process-step p { margin:0; color:var(--muted); font-size:14px; line-height:1.65; }
+  .service-starting-price { margin:26px 0 0; color:var(--muted); font-size:14px; }
+  .service-starting-price strong { color:#fff; }
+  @media(max-width:700px) { .service-addon-grid,.service-process-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -80,77 +90,63 @@
   <section class="section">
     <div class="section-container">
       <div class="section-heading">
-        <div class="section-tag"><span></span> QUÉ PODEMOS HACER</div>
-        <h2>Tu idea, convertida en <span>una experiencia digital.</span></h2>
-        <p>Soluciones diseñadas para mostrar tu negocio con claridad, conectar con tus clientes y facilitar el siguiente paso.</p>
+        <div class="section-tag"><span></span> SOLUCIONES PARA TU NEGOCIO</div>
+        <h2>Servicios pensados para <span>lo que necesitas lograr.</span></h2>
+        <p>El portafolio muestra ejemplos visuales. Aquí puedes elegir qué necesita tu negocio y qué entregables tendrá el proyecto.</p>
       </div>
 
       <div class="services-grid">
         <article class="service-card">
           <figure class="service-media">
-            <img src="https://images.unsplash.com/photo-1654977966157-f7d3c1f222c8?auto=format&amp;fit=crop&amp;w=900&amp;q=72" alt="Espacio de trabajo con portátil para diseño y desarrollo web" loading="lazy" decoding="async">
-            <figcaption>Diseño para negocios reales</figcaption>
+            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&amp;fit=crop&amp;w=900&amp;q=75" alt="Desarrollador trabajando en el código de una página web" width="900" height="900" loading="lazy" decoding="async">
+            <figcaption>Tu negocio, presentado con claridad</figcaption>
           </figure>
           <div class="service-number">01</div><div class="service-icon"><i class="fa-solid fa-laptop-code"></i></div>
-          <h3>Páginas web profesionales</h3>
-          <p>Un sitio claro y personalizado para presentar tu negocio, generar confianza y recibir consultas.</p>
-          <ul class="service-features"><li>Diseño alineado con tu marca</li><li>Secciones y contenido organizados</li><li>Botones para contacto y cotización</li></ul>
+          <h3>Presencia web profesional</h3>
+          <p>Para negocios que necesitan explicar qué hacen y recibir consultas desde un sitio propio.</p>
+          <ul class="service-features"><li>Página a la medida de tu marca</li><li>Información, servicios y contacto</li><li>Diseño adaptable a celular</li></ul>
+          <p class="service-starting-price">Páginas web <strong>desde $200.000 COP</strong>; el valor final depende del alcance.</p>
         </article>
 
         <article class="service-card">
           <figure class="service-media">
-            <img src="https://images.unsplash.com/photo-1597931752949-98c74b5b159f?auto=format&amp;fit=crop&amp;w=900&amp;q=72" alt="Producto preparado para exhibición en una tienda en línea" loading="lazy" decoding="async">
-            <figcaption>Productos listos para vender</figcaption>
+            <img src="https://images.unsplash.com/photo-1726066012801-14d892021339?auto=format&amp;fit=crop&amp;w=900&amp;q=75" alt="Persona usando un teléfono para gestionar pagos y ventas digitales" width="900" height="900" loading="lazy" decoding="async">
+            <figcaption>Productos, pedidos y pagos digitales</figcaption>
           </figure>
-          <div class="service-number">02</div><div class="service-icon"><i class="fa-solid fa-cart-shopping"></i></div>
-          <h3>Tiendas y pagos en línea</h3>
-          <p>Catálogo digital con fichas de producto y opción de conectar una pasarela de pago según tu negocio.</p>
-          <ul class="service-features"><li>Catálogo y categorías</li><li>Integración de pagos por definir contigo</li><li>Consultas y pedidos desde la web</li></ul>
+          <div class="service-number">02</div><div class="service-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+          <h3>Ventas y pagos en línea</h3>
+          <p>Una tienda o catálogo digital para mostrar productos, recibir pedidos y conectar una pasarela de pago acordada.</p>
+          <ul class="service-features"><li>Catálogo con categorías</li><li>Flujo de pedido claro</li><li>Configuración según proveedor y requisitos del cliente</li></ul>
         </article>
 
         <article class="service-card">
           <figure class="service-media">
-            <img src="https://images.unsplash.com/photo-1777199160034-565d154d41e9?auto=format&amp;fit=crop&amp;w=900&amp;q=72" alt="Plato servido en un restaurante, ejemplo de promoción para una marca" loading="lazy" decoding="async">
-            <figcaption>Una oferta, un objetivo</figcaption>
+            <img src="https://images.unsplash.com/photo-1781606424661-de1dc2b4c6e1?auto=format&amp;fit=crop&amp;w=900&amp;q=75" alt="Persona creando y consultando contenido desde un teléfono inteligente" width="900" height="900" loading="lazy" decoding="async">
+            <figcaption>Canales digitales conectados</figcaption>
           </figure>
-          <div class="service-number">03</div><div class="service-icon"><i class="fa-solid fa-bullseye"></i></div>
-          <h3>Landing pages</h3>
-          <p>Páginas enfocadas en promocionar un servicio, producto, evento o campaña con un mensaje directo.</p>
-          <ul class="service-features"><li>Contenido centrado en la oferta</li><li>Secciones de beneficios</li><li>Llamadas a la acción claras</li></ul>
+          <div class="service-number">03</div><div class="service-icon"><i class="fa-solid fa-share-nodes"></i></div>
+          <h3>Conexión con redes sociales</h3>
+          <p>Conectamos tu sitio con tus canales para que las personas puedan conocerte, seguirte o escribirte sin perderse.</p>
+          <ul class="service-features"><li>Enlaces a tus perfiles sociales</li><li>Botones de contacto en lugares clave</li><li>Integración de redes según las funciones disponibles</li></ul>
         </article>
+      </div>
 
-        <article class="service-card">
-          <figure class="service-media">
-            <img src="https://images.unsplash.com/photo-1758518729711-1cbacd55efdb?auto=format&amp;fit=crop&amp;w=900&amp;q=72" alt="Equipo de trabajo conversando en una oficina moderna" loading="lazy" decoding="async">
-            <figcaption>Tu marca conectada con su audiencia</figcaption>
-          </figure>
-          <div class="service-number">04</div><div class="service-icon"><i class="fa-solid fa-share-nodes"></i></div>
-          <h3>Redes sociales conectadas</h3>
-          <p>Integramos tus perfiles sociales al sitio para que tus visitantes encuentren y sigan tu marca fácilmente.</p>
-          <ul class="service-features"><li>Enlaces a Instagram, Facebook y TikTok</li><li>Botones sociales en puntos clave</li><li>Acceso fácil a tus canales</li></ul>
-        </article>
+      <div class="service-offerings">
+        <h3>También podemos ayudarte con</h3>
+        <div class="service-addon-grid">
+          <article class="service-addon"><i class="fa-solid fa-bullseye"></i><h4>Landing pages</h4><p>Una página enfocada en una campaña, un servicio o una promoción, con una llamada a la acción concreta.</p></article>
+          <article class="service-addon"><i class="fa-solid fa-mobile-screen-button"></i><h4>Rediseño y adaptación móvil</h4><p>Ordenamos la información y ajustamos la experiencia para que sea cómoda en celular, tablet y computador.</p></article>
+          <article class="service-addon"><i class="fa-solid fa-screwdriver-wrench"></i><h4>Mantenimiento web</h4><p>Actualizaciones de contenido, revisión de enlaces y mejoras acordadas para que tu web siga al día.</p></article>
+        </div>
+      </div>
 
-        <article class="service-card">
-          <figure class="service-media">
-            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&amp;fit=crop&amp;w=900&amp;q=72" alt="Diseño de interfaz móvil visto en varios dispositivos" loading="lazy" decoding="async">
-            <figcaption>Experiencia cómoda en cada pantalla</figcaption>
-          </figure>
-          <div class="service-number">05</div><div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
-          <h3>Diseño adaptable</h3>
-          <p>Una experiencia preparada para celulares, tablets y computadores, con lectura sencilla y navegación cómoda.</p>
-          <ul class="service-features"><li>Diseño responsive</li><li>Texto fácil de leer</li><li>Acciones táctiles visibles</li></ul>
-        </article>
-
-        <article class="service-card">
-          <figure class="service-media">
-            <img src="https://images.unsplash.com/photo-1654977966157-f7d3c1f222c8?auto=format&amp;fit=crop&amp;w=900&amp;q=72" alt="Portátil en un escritorio para mantenimiento y optimización de un sitio web" loading="lazy" decoding="async">
-            <figcaption>Mejoras con seguimiento cercano</figcaption>
-          </figure>
-          <div class="service-number">06</div><div class="service-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-          <h3>Mantenimiento y mejoras</h3>
-          <p>Apoyo para actualizar contenido, corregir detalles y mantener tu sitio alineado con las necesidades del negocio.</p>
-          <ul class="service-features"><li>Actualización de contenido</li><li>Revisión de enlaces y visualización</li><li>Mejoras acordadas por alcance</li></ul>
-        </article>
+      <div class="service-process">
+        <h3>Un proceso claro, de principio a fin</h3>
+        <div class="service-process-grid">
+          <div class="service-process-step"><span>01 · ESCUCHAMOS</span><h4>Entendemos tu negocio</h4><p>Definimos objetivos, clientes y qué debe lograr la página.</p></div>
+          <div class="service-process-step"><span>02 · DISEÑAMOS</span><h4>Te mostramos la propuesta</h4><p>Acordamos estructura, contenido, estilo y alcance antes de avanzar.</p></div>
+          <div class="service-process-step"><span>03 · PUBLICAMOS</span><h4>Revisamos contigo</h4><p>Ajustamos detalles y dejamos listo el sitio según lo acordado.</p></div>
+        </div>
       </div>
     </div>
   </section>
