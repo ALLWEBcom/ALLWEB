@@ -35,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
             let closing = false;
             let speechStarted = false;
             let fallbackUsed = false;
+            let audioBlocked = false;
             let fallbackTimer;
             let retryTimer;
 
@@ -100,11 +101,16 @@ document.addEventListener("DOMContentLoaded", () => {
                         oscillator.stop(start + 0.55);
                     });
 
+                    audioBlocked = audioContext.state !== "running";
                     audioContext.resume().then(() => {
-                        if (audioContext.state === "running") removeFallbackListeners();
-                    }).catch(() => {});
+                        if (audioContext.state === "running") {
+                            audioBlocked = false;
+                            removeFallbackListeners();
+                        }
+                    }).catch(() => { audioBlocked = true; });
                     window.setTimeout(() => audioContext.close().catch(() => {}), 3900);
-                    fallbackTimer = window.setTimeout(closeWelcome, 4200);
+                    window.clearTimeout(fallbackTimer);
+                    fallbackTimer = window.setTimeout(closeWelcome, audioBlocked ? 10000 : 4200);
                 } catch (_) {}
             };
 
@@ -159,7 +165,14 @@ document.addEventListener("DOMContentLoaded", () => {
             };
 
             const startOnInteraction = () => {
-                if (speechStarted || closing || fallbackUsed) return;
+                if (speechStarted || closing) return;
+                if (fallbackUsed) {
+                    if (audioBlocked) {
+                        fallbackUsed = false;
+                        playSpatialChime();
+                    }
+                    return;
+                }
                 window.clearTimeout(retryTimer);
                 if (!speech || !SpeechUtterance) {
                     fallbackUsed = true;
