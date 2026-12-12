@@ -456,6 +456,57 @@ section::before {
 
 .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
+.checkout-container { position: relative; display: inline-flex; }
+
+.checkout-btn {
+    min-width: 180px;
+    border: 1px solid rgba(0,242,254,.28);
+    box-shadow: 0 8px 24px rgba(0,242,254,.18), inset 0 1px 0 rgba(255,255,255,.28);
+}
+
+.checkout-btn .ate__cart { flex: 0 0 auto; transition: transform .2s ease; }
+.checkout-btn:hover .ate__cart { transform: translateX(3px); }
+
+.checkout-btn:focus-visible {
+    outline: 3px solid rgba(0,242,254,.35);
+    outline-offset: 3px;
+}
+
+.checkout-container.animating .checkout-btn { opacity: .82; cursor: wait; }
+.checkout-container.success .checkout-btn {
+    background: linear-gradient(90deg, #34d399, #22c55e);
+    box-shadow: 0 8px 24px rgba(34,197,94,.2);
+}
+
+.confirm {
+    position: absolute;
+    z-index: 4;
+    top: calc(100% + 10px);
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border: 1px solid rgba(74,222,128,.28);
+    border-radius: 999px;
+    background: rgba(8,18,20,.96);
+    box-shadow: 0 8px 24px rgba(0,0,0,.22);
+    color: #d9fbe5;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, 4px);
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+.confirm i { color: #4ade80; }
+.checkout-container.success .confirm {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
 .btn {
     display: inline-flex;
     align-items: center;
@@ -2903,4 +2954,101 @@ section::before,
 .aw-review-summary {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+}
+
+
+/* ===== BIENVENIDA ANIMADA ===== */
+.welcome-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+        radial-gradient(ellipse at 50% 38%, rgba(0,242,254,.11), transparent 38%),
+        radial-gradient(ellipse at 85% 75%, rgba(121,40,202,.08), transparent 35%),
+        linear-gradient(145deg, rgba(15,23,42,.98), rgba(8,13,24,.98));
+    animation: welcome-dismiss .5s ease 2.8s forwards;
+}
+
+.welcome-intro__content {
+    display: grid;
+    justify-items: center;
+    gap: 15px;
+    text-align: center;
+}
+
+.welcome-intro__logo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #f8fafc;
+    font-family: "Orbitron", sans-serif;
+    font-size: clamp(38px, 8vw, 68px);
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-shadow: 0 0 24px rgba(0,242,254,.2);
+    opacity: 0;
+    transform: translateY(14px) scale(.94);
+    animation: welcome-logo-in .8s cubic-bezier(.2,.8,.2,1) .12s forwards;
+}
+
+.welcome-intro__bracket {
+    color: var(--cyan);
+    text-shadow: 0 0 18px rgba(0,242,254,.48);
+}
+
+.welcome-intro__tagline {
+    margin: 0;
+    color: #aab8ca;
+    font-size: 11px;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: welcome-text-in .55s ease .55s forwards;
+}
+
+.welcome-intro__sound {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 9px;
+    padding: 9px 13px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 999px;
+    background: rgba(255,255,255,.045);
+    color: #dbe7f3;
+    font-size: 12px;
+    cursor: pointer;
+    opacity: 0;
+    animation: welcome-text-in .5s ease .85s forwards;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.welcome-intro__sound i { color: var(--cyan); }
+.welcome-intro__sound:hover,
+.welcome-intro__sound:focus-visible {
+    border-color: rgba(0,242,254,.4);
+    background: rgba(0,242,254,.09);
+    color: #fff;
+}
+.welcome-intro__sound:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.welcome-intro__sound.is-active { color: #86efac; border-color: rgba(74,222,128,.4); }
+.welcome-intro__sound.is-active i { color: #4ade80; }
+
+@keyframes welcome-logo-in {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes welcome-text-in { to { opacity: 1; } }
+@keyframes welcome-dismiss {
+    to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-intro { animation-delay: .8s; animation-duration: .2s; }
+    .welcome-intro__logo, .welcome-intro__tagline, .welcome-intro__sound {
+        animation-duration: .01ms;
+        animation-delay: 0ms;
+    }
 }
