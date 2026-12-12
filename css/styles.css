@@ -1117,6 +1117,11 @@ section::before {
     text-shadow: none;
 }
 
+.portfolio-blue { background: #0b1722; }
+.portfolio-purple { background: #21151a; }
+.portfolio-cyan { background: #0d1b21; }
+.portfolio-mixed { background: #191322; }
+
 .portfolio-preview-note {
     position: absolute;
     z-index: 3;
@@ -3063,7 +3068,7 @@ section::before,
 @keyframes welcome-text-in { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
     .welcome-intro { transition-duration: .2s; }
-    .welcome-intro__logo, .welcome-intro__tagline, .welcome-intro__sound {
+    .welcome-intro__logo, .welcome-intro__tagline, .welcome-intro__subtitle {
         animation-duration: .01ms;
         animation-delay: 0ms;
     }
