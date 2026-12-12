@@ -595,6 +595,39 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    /* SECCIÓN DE SEGUIMIENTO Y COTIZACIÓN DEL INICIO */
+    const domainToggle = document.getElementById("project-domain-toggle");
+    const domainLine = document.getElementById("project-domain-line");
+    const domainStatus = document.getElementById("project-domain-status");
+    const quoteButton = document.getElementById("project-quote-button");
+
+    if (domainToggle && domainLine && domainStatus && quoteButton) {
+        domainToggle.addEventListener("click", () => {
+            const selected = domainToggle.getAttribute("aria-pressed") !== "true";
+            domainToggle.setAttribute("aria-pressed", String(selected));
+            domainToggle.innerHTML = selected
+                ? '<i class="fa-solid fa-check" aria-hidden="true"></i> Dominio añadido a la cotización'
+                : '<i class="fa-solid fa-plus" aria-hidden="true"></i> Añadir dominio a la cotización';
+            domainLine.hidden = !selected;
+            domainStatus.textContent = selected
+                ? "Dominio incluido en tu solicitud. Confirmaremos disponibilidad y precio antes de cualquier pago."
+                : "Puedes sumar el dominio a tu solicitud; confirmaremos disponibilidad y precio antes de cualquier pago.";
+        });
+
+        quoteButton.addEventListener("click", event => {
+            event.preventDefault();
+            const includesDomain = domainToggle.getAttribute("aria-pressed") === "true";
+            const message = [
+                "Hola ALLWEB, quiero cotizar una página web desde $200.000 COP.",
+                "Quiero revisar los avances del proyecto y conversar sobre los ajustes antes de publicar.",
+                includesDomain
+                    ? "También quiero agregar un dominio. Por favor confirmen disponibilidad y valor antes de comprar."
+                    : "Por ahora no necesito agregar un dominio."
+            ].join("\\n");
+            openWhatsApp(message);
+        });
+    }
+
     /* 15. CLASE FINAL DE CARGA */
     document.body.classList.add("allweb-loaded");
 
