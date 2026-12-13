@@ -268,7 +268,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 // Mantén el sitio en GitHub Pages si se abrió por el dominio no configurado.
                 const legacyHosts = ["www.allwebcolombia.com.co", "allwebcolombia.com.co"];
                 const cameFromLegacyHost = legacyHosts.includes(window.location.hostname.toLowerCase());
-                const isRelativeLink = !/^(?:[a-z][a-z0-9+.-]*:|\\/\\/)/i.test(href);
+                const isAbsoluteLink = href.includes("://") || href.startsWith("//") || href.startsWith("mailto:") || href.startsWith("tel:");
+                const isRelativeLink = !isAbsoluteLink;
                 if (!isRelativeLink && !cameFromLegacyHost) return;
 
                 const canonicalBase = "https://allwebcom.github.io/ALLWEB/";
