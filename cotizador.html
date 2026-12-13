@@ -143,7 +143,11 @@
                 <option value="business" data-price="650000" data-deliverable="Sitio web para negocio de hasta cinco páginas, con estructura y navegación acordadas.">$650.000</option>
                 <option value="store" data-price="1200000" data-deliverable="Tienda en línea con catálogo inicial y flujo de pedidos/compra acordado.">$1.200.000</option>
               </select>
-              <span class="field-hint">Precios guía editables. Ajusta el valor en la cotización antes de compartir.</span>
+            </div>
+            <div class="admin-field">
+              <label for="base-price">Valor base acordado (COP)</label>
+              <input id="base-price" type="number" min="0" step="1000" value="200000">
+              <span class="field-hint">Valor guía inicial. Puedes ajustarlo para cada cotización.</span>
             </div>
 
             <div class="option-section">
@@ -184,8 +188,15 @@
           </section>
 
           <section class="admin-card">
+            <h2><i class="fa-solid fa-plus-circle" aria-hidden="true"></i> Conceptos adicionales</h2>
+            <p class="deliverable-hint">Agrega tareas o entregables que no aparezcan en las opciones, con valor único o mensual.</p>
+            <div id="custom-rows"></div>
+            <button id="add-custom-row" class="btn btn-outline" type="button"><i class="fa-solid fa-plus" aria-hidden="true"></i> Agregar concepto</button>
+          </section>
+
+          <section class="admin-card">
             <h2><i class="fa-solid fa-list-check" aria-hidden="true"></i> Entregables y condiciones</h2>
-            <div class="admin-field"><label for="deliverables">Producto final y entregables</label><textarea id="deliverables" rows="8"></textarea><span class="field-hint">Se propone automáticamente según la selección. Edítalo para dejar exactamente lo que se entregará.</span></div>
+            <div class="admin-field"><label for="deliverables">Producto final y entregables</label><textarea id="deliverables" rows="8"></textarea><span class="field-hint">Se propone automáticamente según la selección. Edítalo para dejar exactamente lo que se entregará.</span><button id="rebuild-deliverables" class="text-action" type="button">Restablecer entregables sugeridos</button></div>
             <div class="admin-form-grid">
               <div class="admin-field"><label for="delivery-time">Tiempo estimado</label><input id="delivery-time" value="Acordado según alcance"></div>
               <div class="admin-field"><label for="payment-terms">Forma de pago</label><input id="payment-terms" value="Acordada por escrito antes del inicio"></div>
@@ -294,13 +305,14 @@
 
     const money = amount => "$" + Math.round(amount || 0).toLocaleString("es-CO") + " COP";
     const packageSelect = $("base-package");
+    const basePrice = $("base-price");
     const deliverables = $("deliverables");
     let deliverablesEdited = false;
 
     function optionRows() {
       const selected = Array.from(document.querySelectorAll(".quote-option:checked"));
       const packageOption = packageSelect.selectedOptions[0];
-      const rows = [{ description: packageOption.textContent.trim().split(" ·")[0], amount: Number(packageOption.dataset.price) || 0, period: "once" }];
+      const rows = [{ description: packageOption.textContent.trim().split(" ·")[0], amount: Number(basePrice.value) || 0, period: "once" }];
       selected.forEach(option => {
         if (option.value === "Catálogo de productos" && packageSelect.value === "store") return;
         rows.push({
@@ -384,7 +396,11 @@
       const datePart = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bogota", year: "numeric", month: "2-digit", day: "2-digit" }).format(now).replace(/-/g, "");
       $("quote-number").value = "AW-" + datePart + "-" + String(now.getTime()).slice(-5);
       document.querySelectorAll(".quote-option").forEach(input => input.addEventListener("change", syncOptions));
-      packageSelect.addEventListener("change", syncOptions);
+      packageSelect.addEventListener("change", () => {
+        basePrice.value = packageSelect.selectedOptions[0].dataset.price || 0;
+        syncOptions();
+      });
+      basePrice.addEventListener("input", refreshQuote);
       $("discount").addEventListener("input", refreshQuote);
       deliverables.addEventListener("input", () => { deliverablesEdited = true; });
       $("rebuild-deliverables").addEventListener("click", () => { deliverablesEdited = false; suggestedDeliverables(); });
@@ -405,6 +421,7 @@
       }
       if (values.has("Tienda en línea")) packageSelect.value = "store";
       if (values.has("Página para negocio")) packageSelect.value = "business";
+      basePrice.value = packageSelect.selectedOptions[0].dataset.price || 0;
       document.querySelectorAll(".quote-option").forEach(input => { input.checked = values.has(input.value); });
       const nameMatch = raw.match(/^Nombre:\s*(.+)$/mi);
       const businessMatch = raw.match(/^Negocio:\s*(.+)$/mi);
@@ -424,6 +441,7 @@
       $("project-name").value = "";
       $("client-selection").value = "";
       $("base-package").value = "basic";
+      $("base-price").value = $("base-package").selectedOptions[0].dataset.price;
       document.querySelectorAll(".quote-option").forEach(input => { input.checked = false; });
       $("discount").value = 0;
       $("quote-valid").value = 15;
