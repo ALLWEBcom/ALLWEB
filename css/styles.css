@@ -339,6 +339,9 @@ section::before {
 
 .nav-whatsapp i { color: #25d366; font-size: 16px; }
 
+.nav-configurator { color: #c9fbff !important; white-space: nowrap; }
+.nav-configurator i { color: var(--cyan); margin-right: 5px; }
+
 
 /* =========================================================
    MENU MOBILE
