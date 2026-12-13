@@ -623,7 +623,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 includesDomain
                     ? "También quiero agregar un dominio. Por favor confirmen disponibilidad y valor antes de comprar."
                     : "Por ahora no necesito agregar un dominio."
-            ].join("\\n");
+            ].join("\n");
             openWhatsApp(message);
         });
     }
