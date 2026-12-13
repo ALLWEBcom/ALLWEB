@@ -327,7 +327,6 @@
         const period = row.querySelector("[data-custom-period]").value;
         if (description) rows.push({ description, amount, period });
       });
-      if ($("domain-custom-note")?.checked && !selected.some(option => option.value === "Dominio propio")) {}
       return rows;
     }
 
