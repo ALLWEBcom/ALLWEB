@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arma tu página web | ALLWEB</title>
+  <meta name="description" content="Elige los pagos, redes sociales y funciones que necesita tu página. Envía tu selección a ALLWEB para recibir una cotización personalizada.">
+  <meta name="theme-color" content="#101827">
+  <meta property="og:title" content="Arma tu página web | ALLWEB">
+  <meta property="og:description" content="Selecciona las funciones para tu negocio y solicita una propuesta a tu medida.">
+  <meta property="og:url" content="https://allwebcom.github.io/ALLWEB/personaliza.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23030305'/%3E%3Ctext x='50' y='66' font-size='46' font-family='monospace' font-weight='bold' fill='%2300f2fe' text-anchor='middle'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css?v=14">
+  <link rel="stylesheet" href="css/christmas.css?v=1">
+  <style>
+    .builder-hero { width:min(calc(100% - 40px),var(--container)); margin:0 auto; padding:148px 0 46px; text-align:center; }
+    .builder-hero h1 { margin:16px auto 14px; max-width:850px; font-family:"Orbitron",sans-serif; font-size:clamp(34px,5vw,58px); line-height:1.12; }
+    .builder-hero h1 span { display:block; color:var(--cyan); }
+    .builder-hero p { max-width:700px; margin:0 auto; color:var(--muted); font-size:16px; line-height:1.75; }
+    .builder-price-note { display:inline-flex; align-items:center; gap:9px; margin-top:19px; padding:9px 14px; border:1px solid rgba(0,242,254,.2); border-radius:999px; color:#d9e5f1; background:rgba(255,255,255,.035); font-size:13px; }
+    .builder-price-note i { color:var(--cyan); }
+    .builder-main { width:min(calc(100% - 40px),1000px); margin:0 auto 100px; }
+    .builder-notice { display:flex; gap:13px; align-items:flex-start; margin:0 0 26px; padding:17px 19px; border:1px solid rgba(0,242,254,.18); border-radius:14px; background:rgba(0,242,254,.045); color:#c7d3e1; font-size:13px; line-height:1.65; }
+    .builder-notice i { margin-top:3px; color:var(--cyan); }
+    .builder-group { margin:0 0 22px; padding:clamp(20px,3vw,30px); border:1px solid rgba(255,255,255,.09); border-radius:20px; background:linear-gradient(145deg,rgba(19,30,47,.92),rgba(11,18,30,.92)); box-shadow:0 18px 48px rgba(0,0,0,.15); }
+    .builder-group-heading { display:flex; align-items:flex-start; gap:14px; margin-bottom:21px; }
+    .builder-group-icon { flex:0 0 44px; width:44px; height:44px; display:grid; place-items:center; border:1px solid rgba(0,242,254,.19); border-radius:13px; color:var(--cyan); background:rgba(0,242,254,.07); }
+    .builder-group-heading h2 { margin:0 0 4px; font-size:20px; }
+    .builder-group-heading p { margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
+    .builder-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .builder-option { position:relative; display:grid; grid-template-columns:22px 42px minmax(0,1fr); gap:12px; align-items:center; min-height:92px; padding:15px; border:1px solid rgba(255,255,255,.09); border-radius:14px; background:rgba(255,255,255,.025); cursor:pointer; transition:border-color .2s ease,background .2s ease,transform .2s ease,box-shadow .2s ease; }
+    .builder-option:hover { transform:translateY(-2px); border-color:rgba(0,242,254,.35); background:rgba(255,255,255,.045); }
+    .builder-option:has(input:checked) { border-color:rgba(0,242,254,.58); background:linear-gradient(115deg,rgba(0,242,254,.095),rgba(121,40,202,.055)); box-shadow:inset 0 0 0 1px rgba(0,242,254,.08); }
+    .builder-option:focus-within { outline:3px solid rgba(0,242,254,.24); outline-offset:2px; }
+    .builder-option input { width:18px; height:18px; accent-color:#00cbd6; cursor:pointer; }
+    .builder-option-icon { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; color:#b6f8ff; background:rgba(0,242,254,.09); font-size:17px; }
+    .builder-option-copy { display:grid; gap:3px; }
+    .builder-option-copy strong { color:#f5f7fb; font-size:14px; line-height:1.35; }
+    .builder-option-copy span { color:#a7b3c3; font-size:12px; line-height:1.5; }
+    .builder-selection { display:flex; justify-content:space-between; align-items:center; gap:15px; margin:25px 0 18px; padding:15px 18px; border:1px solid rgba(255,255,255,.1); border-radius:13px; background:rgba(255,255,255,.035); color:#ccd6e3; font-size:13px; }
+    .builder-selection strong { color:#9ff7fb; }
+    .builder-contact { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:20px 0; }
+    .builder-contact label { display:grid; gap:7px; color:#dbe4ef; font-size:13px; font-weight:600; }
+    .builder-contact input { width:100%; min-height:48px; padding:0 14px; border:1px solid rgba(255,255,255,.14); border-radius:11px; outline:none; color:#fff; background:rgba(8,13,23,.75); }
+    .builder-contact input:focus { border-color:rgba(0,242,254,.62); box-shadow:0 0 0 3px rgba(0,242,254,.09); }
+    .builder-submit { width:100%; min-height:54px; border:0; cursor:pointer; }
+    .builder-footnote { margin:13px 0 0; color:#9ba9ba; text-align:center; font-size:12px; line-height:1.65; }
+    .builder-bottom-cta { margin-top:26px; text-align:center; color:var(--muted); font-size:13px; }
+    .builder-bottom-cta a { color:#9cf7fa; font-weight:700; }
+    .nav-configurator { color:#c9fbff !important; }
+    .nav-configurator i { color:var(--cyan); margin-right:5px; }
+    @media(max-width:900px) { .builder-hero { padding-top:125px; } }
+    @media(max-width:620px) { .builder-main,.builder-hero { width:min(calc(100% - 28px),1000px); } .builder-options,.builder-contact { grid-template-columns:1fr; } .builder-option { min-height:82px; padding:13px; } .builder-selection { align-items:flex-start; flex-direction:column; gap:5px; } .builder-group { padding:20px 16px; } }
+    @media(prefers-reduced-motion:reduce) { .builder-option { transition:none; } .builder-option:hover { transform:none; } }
+  </style>
+</head>
+<body>
+  <div class="background-grid" aria-hidden="true"></div>
+  <div class="background-glow glow-one" aria-hidden="true"></div>
+  <div class="background-glow glow-two" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo" aria-label="ALLWEB inicio"><span class="logo-symbol">&lt;</span><span class="logo-text">ALLWEB</span><span class="logo-symbol">/&gt;</span><span class="logo-sub">WEB SOLUTIONS</span><span class="brand-line"></span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="portafolio.html">Portafolio</a>
+        <a href="planes.html">Precios</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="personaliza.html" class="nav-configurator active" aria-current="page"><i class="fa-solid fa-sliders" aria-hidden="true"></i>Arma tu web</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="https://wa.me/573042753303?text=Hola%20ALLWEB%2C%20quiero%20cotizar%20mi%20p%C3%A1gina%20web" class="nav-whatsapp" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="builder-hero">
+      <div class="section-tag"><span></span> TU PROYECTO, A TU MEDIDA</div>
+      <h1>Elige lo que necesita <span>tu página web.</span></h1>
+      <p>Selecciona los pagos, redes y funciones que quieres ofrecer a tus clientes. Revisaremos contigo el alcance y te enviaremos una cotización clara antes de empezar.</p>
+      <div class="builder-price-note"><i class="fa-solid fa-tag" aria-hidden="true"></i> Páginas web desde <strong>$200.000 COP</strong></div>
+    </section>
+    <main class="builder-main">
+      <div class="builder-notice"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Marca las opciones que te interesan. Esta selección es una solicitud de cotización y no genera pagos; las integraciones dependen del proveedor y del alcance acordado.</span></div>
+      <form id="website-builder-form">
+        <section class="builder-group" aria-labelledby="builder-payments-title">
+          <div class="builder-group-heading"><span class="builder-group-icon"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span><div><h2 id="builder-payments-title">Pagos y pedidos</h2><p>Indica cómo te gustaría recibir pagos o pedidos.</p></div></div>
+          <div class="builder-options">
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Pagos" value="Nequi"><span class="builder-option-icon" style="color:#ef65bd"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Nequi</strong><span>Mostrar tu medio de pago o recibir consultas por este canal.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Pagos" value="DaviPlata"><span class="builder-option-icon" style="color:#ff7474"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>DaviPlata</strong><span>Facilitar pedidos y pagos siguiendo el proceso de tu negocio.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Pagos" value="Pago por llave (Bre-B)"><span class="builder-option-icon"><i class="fa-solid fa-key" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Pago por llave</strong><span>Incluir la información de tu llave de pago para que tus clientes sepan cómo usarla.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Pagos" value="Pasarela de pagos en línea"><span class="builder-option-icon"><i class="fa-regular fa-credit-card" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Tarjeta y pagos en línea</strong><span>Revisar una pasarela de pago según proveedor, cuenta y requisitos.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Pedidos" value="Pedidos por WhatsApp"><span class="builder-option-icon" style="color:#56e58d"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Pedidos por WhatsApp</strong><span>Enviar consultas o pedidos directamente a tu negocio.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Pedidos" value="Catálogo de productos"><span class="builder-option-icon"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Catálogo de productos</strong><span>Organizar tus productos, precios y detalles en línea.</span></span></label>
+          </div>
+        </section>
+        <section class="builder-group" aria-labelledby="builder-social-title">
+          <div class="builder-group-heading"><span class="builder-group-icon"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></span><div><h2 id="builder-social-title">Redes sociales y contacto</h2><p>Elige dónde quieres que tus visitantes te encuentren.</p></div></div>
+          <div class="builder-options">
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Redes sociales" value="Instagram"><span class="builder-option-icon" style="color:#f4a0bc"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Instagram</strong><span>Enlace a tu perfil para mostrar publicaciones y novedades.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Redes sociales" value="Facebook"><span class="builder-option-icon"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Facebook</strong><span>Conectar tu página de negocio y facilitar que te sigan.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Redes sociales" value="TikTok"><span class="builder-option-icon"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>TikTok</strong><span>Enlace a tus videos y a tu perfil comercial.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Redes sociales" value="YouTube"><span class="builder-option-icon"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>YouTube</strong><span>Mostrar tu canal o videos relacionados con tu negocio.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Contacto" value="Botón de WhatsApp"><span class="builder-option-icon" style="color:#56e58d"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Botón de WhatsApp</strong><span>Permitir que tus clientes te contacten fácilmente.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Contacto" value="Formulario de contacto"><span class="builder-option-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Formulario de contacto</strong><span>Recibir solicitudes con los datos que tu negocio necesita.</span></span></label>
+          </div>
+        </section>
+        <section class="builder-group" aria-labelledby="builder-features-title">
+          <div class="builder-group-heading"><span class="builder-group-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span><div><h2 id="builder-features-title">Otras funciones</h2><p>Agrega herramientas según la forma en que trabajas.</p></div></div>
+          <div class="builder-options">
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Funciones" value="Dominio propio"><span class="builder-option-icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Dominio propio</strong><span>Consultar disponibilidad, extensión y valor anual.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Funciones" value="Tienda en línea"><span class="builder-option-icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Tienda en línea</strong><span>Explorar productos y acordar el flujo de compra.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Funciones" value="Mapa y ubicación"><span class="builder-option-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Mapa y ubicación</strong><span>Ayudar a tus clientes a encontrar tu local.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Funciones" value="Citas o reservas"><span class="builder-option-icon"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Citas o reservas</strong><span>Recibir solicitudes para agendar un servicio.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Funciones" value="Galería de fotos"><span class="builder-option-icon"><i class="fa-regular fa-images" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Galería de fotos</strong><span>Presentar trabajos, productos o espacios de tu negocio.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Funciones" value="Opiniones de clientes"><span class="builder-option-icon"><i class="fa-regular fa-star" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Opiniones de clientes</strong><span>Mostrar reseñas y calificaciones verificables.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Funciones" value="Mantenimiento y actualizaciones"><span class="builder-option-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Mantenimiento web</strong><span>Consultar apoyo para actualizar tu sitio después de publicarlo.</span></span></label>
+            <label class="builder-option"><input type="checkbox" name="option" data-category="Funciones" value="No estoy seguro, necesito asesoría"><span class="builder-option-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span><span class="builder-option-copy"><strong>Quiero asesoría</strong><span>Conversar primero y decidir qué le conviene a tu negocio.</span></span></label>
+          </div>
+        </section>
+        <div class="builder-selection" aria-live="polite"><span id="builder-count">0 opciones seleccionadas</span><strong>No se realiza ningún cobro aquí</strong></div>
+        <div class="builder-contact">
+          <label>Tu nombre (opcional)<input type="text" name="customer" autocomplete="name" placeholder="¿Cómo te llamas?"></label>
+          <label>Nombre de tu negocio (opcional)<input type="text" name="business" autocomplete="organization" placeholder="¿Cómo se llama tu negocio?"></label>
+        </div>
+        <button class="btn btn-whatsapp builder-submit" type="submit"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar mi selección por WhatsApp</button>
+        <p class="builder-footnote">Tu selección abrirá WhatsApp con un mensaje listo para revisar. El precio final y las integraciones se confirman contigo antes de empezar.</p>
+      </form>
+      <p class="builder-bottom-cta">¿Prefieres hablar primero? <a href="contacto.html">Cuéntanos tu idea</a>.</p>
+    </main>
+  </main>
+  <footer class="site-footer"><div class="section-container"><div class="footer-bottom"><span>© <span id="current-year"></span> ALLWEB. Todos los derechos reservados.</span><span>Diseño &amp; Desarrollo Web</span></div></div></footer>
+  <a href="https://wa.me/573042753303?text=Hola%20ALLWEB%2C%20quiero%20informaci%C3%B3n%20sobre%20mi%20p%C3%A1gina%20web" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar con ALLWEB por WhatsApp"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+  <script src="js/app.js?v=14"></script>
+  <script src="js/christmas.js?v=1" defer></script>
+  <script>
+    const builderForm = document.getElementById("website-builder-form");
+    const builderCount = document.getElementById("builder-count");
+    const updateBuilderCount = () => {
+      const count = builderForm.querySelectorAll('input[name="option"]:checked').length;
+      builderCount.textContent = count + (count === 1 ? " opción seleccionada" : " opciones seleccionadas");
+    };
+    builderForm.addEventListener("change", updateBuilderCount);
+    builderForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const selected = Array.from(builderForm.querySelectorAll('input[name="option"]:checked'));
+      const customer = builderForm.elements.customer.value.trim() || "No indicado";
+      const business = builderForm.elements.business.value.trim() || "No indicado";
+      const choices = selected.length
+        ? selected.map(option => "- " + option.dataset.category + ": " + option.value).join("\n")
+        : "- Quiero asesoría para elegir las funciones que necesito";
+      const message = [
+        "Hola ALLWEB, quiero cotizar una página web desde $200.000 COP.",
+        "Nombre: " + customer,
+        "Negocio: " + business,
+        "",
+        "Opciones que me interesan:",
+        choices,
+        "",
+        "Por favor, ayúdenme a revisar el alcance y el valor final."
+      ].join("\n");
+      const url = "https://wa.me/573042753303?text=" + encodeURIComponent(message);
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
