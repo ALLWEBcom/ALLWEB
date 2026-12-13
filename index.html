@@ -330,6 +330,64 @@
 </div>
 </section>
 
+<!-- RESEÑAS (Firebase) -->
+<section id="resenas" class="aw-reviews-section">
+<div class="aw-reviews-container">
+
+  <div class="section-tag"><span></span> EXPERIENCIAS REALES</div>
+  <h2>Lo que dicen nuestros clientes</h2>
+  <p class="aw-reviews-subtitle">Tu opinión nos ayuda a construir una mejor experiencia digital.</p>
+
+  <div class="aw-review-summary">
+    <span class="aw-review-average" id="resenas-promedio">0.0</span>
+    <span class="aw-review-stars" id="resenas-resumen-estrellas" aria-hidden="true">☆☆☆☆☆</span>
+    <span id="resenas-total">0 opiniones</span>
+  </div>
+
+  <form id="resenas-formulario" novalidate>
+    <h3>Comparte tu experiencia</h3>
+
+    <div>
+      <label for="resenas-nombre">Tu nombre</label>
+      <input id="resenas-nombre" type="text" maxlength="60" autocomplete="name" required>
+    </div>
+
+    <div>
+      <span class="aw-label" id="resenas-estrellas-label">Tu calificación</span>
+      <div id="resenas-estrellas" role="group" aria-labelledby="resenas-estrellas-label">
+        <button type="button" data-rating="1" aria-label="1 estrella" aria-pressed="false">★</button>
+        <button type="button" data-rating="2" aria-label="2 estrellas" aria-pressed="false">★</button>
+        <button type="button" data-rating="3" aria-label="3 estrellas" aria-pressed="false">★</button>
+        <button type="button" data-rating="4" aria-label="4 estrellas" aria-pressed="false">★</button>
+        <button type="button" data-rating="5" aria-label="5 estrellas" aria-pressed="false">★</button>
+      </div>
+    </div>
+
+    <div>
+      <label for="resenas-texto">Tu opinión</label>
+      <textarea id="resenas-texto" maxlength="500" required></textarea>
+    </div>
+
+    <!-- Campo trampa contra bots (no lo borres) -->
+    <input type="text" id="resenas-web" class="aw-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <label class="aw-check">
+      <input type="checkbox" id="resenas-acepto" required>
+      <span>Acepto la <a href="legal.html#datos">política de tratamiento de datos</a>.</span>
+    </label>
+
+    <button type="submit" id="resenas-enviar">Publicar reseña</button>
+    <p id="resenas-mensaje" role="status" aria-live="polite"></p>
+  </form>
+
+  <h3>Opiniones de nuestros clientes</h3>
+  <div id="resenas-lista">
+    <div class="aw-review-empty">Cargando opiniones...</div>
+  </div>
+
+</div>
+</section>
+
 <!-- CTA -->
 <section class="cta-section">
 <div class="cta-glow"></div>
@@ -418,5 +476,155 @@
 
 
      <script src="js/christmas.js?v=1" defer></script>
+<!-- RESEÑAS CON FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, collection, addDoc, query, where, getDocs, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyABpaGuzz2oW7CqGi4gyK6klY29fbKh8Nw",
+  authDomain: "allweb-resenas.firebaseapp.com",
+  projectId: "allweb-resenas",
+  storageBucket: "allweb-resenas.firebasestorage.app",
+  messagingSenderId: "384949733251",
+  appId: "1:384949733251:web:1018d4aa99be13d8c0d8b6",
+  measurementId: "G-GWNBVYK8YL"
+};
+
+const $ = (id) => document.getElementById(id);
+const lista = $("resenas-lista");
+const msg = $("resenas-mensaje");
+let calificacion = 0;
+
+const estrellasTxt = (n) => "★".repeat(n) + "☆".repeat(5 - n);
+
+function mensaje(texto, ok = false){
+  msg.textContent = texto;
+  msg.className = texto ? (ok ? "is-ok" : "is-error") : "";
+}
+
+function mostrarVacio(texto){
+  lista.textContent = "";
+  const d = document.createElement("div");
+  d.className = "aw-review-empty";
+  d.textContent = texto;
+  lista.append(d);
+}
+
+// ---- Selector de estrellas ----
+const botones = document.querySelectorAll("#resenas-estrellas button");
+function pintar(n){
+  botones.forEach(b => b.classList.toggle("is-selected", +b.dataset.rating <= n));
+}
+botones.forEach(b => {
+  b.addEventListener("click", () => {
+    calificacion = +b.dataset.rating;
+    pintar(calificacion);
+    botones.forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.rating === calificacion)));
+  });
+  b.addEventListener("mouseenter", () => pintar(+b.dataset.rating));
+});
+$("resenas-estrellas").addEventListener("mouseleave", () => pintar(calificacion));
+
+let db = null;
+try {
+  db = getFirestore(initializeApp(firebaseConfig));
+} catch (e) {
+  console.error("Firebase no pudo iniciar:", e);
+}
+
+// ---- Cargar reseñas aprobadas ----
+async function cargar(){
+  if (!db){ mostrarVacio("Las opiniones estarán disponibles muy pronto."); return; }
+  try {
+    const snap = await getDocs(query(collection(db, "reviews"), where("approved", "==", true)));
+    const datos = snap.docs.map(d => d.data())
+      .sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
+
+    const total = datos.length;
+    const prom = total ? datos.reduce((s, r) => s + r.rating, 0) / total : 0;
+    $("resenas-promedio").textContent = prom.toFixed(1);
+    $("resenas-resumen-estrellas").textContent = estrellasTxt(Math.round(prom));
+    $("resenas-total").textContent = total + (total === 1 ? " opinión" : " opiniones");
+
+    if (!total){ mostrarVacio("Aún no hay opiniones. ¡Sé el primero en compartir la tuya!"); return; }
+
+    lista.textContent = "";
+    datos.forEach(r => {
+      const card = document.createElement("article");
+      card.className = "aw-review-card";
+
+      const head = document.createElement("div");
+      head.className = "aw-review-header";
+      const nom = document.createElement("strong");
+      nom.className = "aw-review-name";
+      nom.textContent = r.name;
+      const est = document.createElement("span");
+      est.className = "aw-review-stars";
+      est.textContent = estrellasTxt(r.rating);
+      est.setAttribute("aria-label", r.rating + " de 5 estrellas");
+      head.append(nom, est);
+
+      const txt = document.createElement("p");
+      txt.className = "aw-review-comment";
+      txt.textContent = r.comment;
+
+      const fecha = document.createElement("span");
+      fecha.className = "aw-review-date";
+      fecha.textContent = r.createdAt ? r.createdAt.toDate().toLocaleDateString("es-CO") : "";
+
+      card.append(head, txt, fecha);
+      lista.append(card);
+    });
+  } catch (e) {
+    console.error(e);
+    mostrarVacio("No pudimos cargar las opiniones en este momento.");
+  }
+}
+
+// ---- Enviar reseña ----
+$("resenas-formulario").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = $("resenas-nombre").value.trim();
+  const comment = $("resenas-texto").value.trim();
+
+  if ($("resenas-web").value) return; // bot
+  if (name.length < 2 || comment.length < 5 || !calificacion){
+    mensaje("Completa tu nombre, calificación y opinión (mínimo 5 caracteres)."); return;
+  }
+  if (!$("resenas-acepto").checked){ mensaje("Debes aceptar la política de datos."); return; }
+  if (!db){ mensaje("El envío de opiniones aún no está activo."); return; }
+
+  let ultima = 0;
+  try { ultima = +localStorage.getItem("ultimaResena") || 0; } catch (_) {}
+  if (Date.now() - ultima < 60000){ mensaje("Espera un minuto antes de enviar otra."); return; }
+
+  const btn = $("resenas-enviar");
+  btn.disabled = true;
+  btn.textContent = "Enviando…";
+  mensaje("");
+
+  try {
+    await addDoc(collection(db, "reviews"), {
+      name, comment, rating: calificacion, approved: false, createdAt: serverTimestamp()
+    });
+    try { localStorage.setItem("ultimaResena", String(Date.now())); } catch (_) {}
+    e.target.reset();
+    calificacion = 0;
+    pintar(0);
+    botones.forEach(x => x.setAttribute("aria-pressed", "false"));
+    mensaje("¡Gracias! Tu opinión fue enviada y se publicará tras ser revisada.", true);
+  } catch (err) {
+    console.error(err);
+    mensaje("No se pudo enviar. Inténtalo de nuevo.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Publicar reseña";
+  }
+});
+
+cargar();
+</script>
 </body>
 </html>
