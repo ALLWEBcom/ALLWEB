@@ -186,6 +186,68 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("scroll", updateHeader, { passive: true });
     updateHeader();
 
+    /* Firma sonora espacial breve para los enlaces entre páginas */
+    const playNavigationSound = () => {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        try {
+            const context = new AudioContextClass();
+            const play = () => {
+                if (context.state !== "running") return;
+                const now = context.currentTime;
+                const master = context.createGain();
+                const filter = context.createBiquadFilter();
+                const panner = context.createStereoPanner ? context.createStereoPanner() : null;
+
+                filter.type = "lowpass";
+                filter.frequency.setValueAtTime(1800, now);
+                filter.frequency.exponentialRampToValueAtTime(700, now + 0.34);
+                master.gain.setValueAtTime(0.0001, now);
+                master.gain.exponentialRampToValueAtTime(0.12, now + 0.045);
+                master.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+
+                if (panner) {
+                    panner.pan.setValueAtTime(-0.78, now);
+                    panner.pan.linearRampToValueAtTime(0.78, now + 0.17);
+                    panner.pan.linearRampToValueAtTime(0, now + 0.34);
+                    filter.connect(panner);
+                    panner.connect(master);
+                } else {
+                    filter.connect(master);
+                }
+                master.connect(context.destination);
+
+                [261.63, 392, 523.25].forEach((frequency, index) => {
+                    const oscillator = context.createOscillator();
+                    const voice = context.createGain();
+                    oscillator.type = index === 2 ? "sine" : "triangle";
+                    oscillator.frequency.setValueAtTime(frequency, now);
+                    oscillator.detune.setValueAtTime(index === 1 ? -5 : 2, now);
+                    voice.gain.setValueAtTime(index === 2 ? 0.26 : 0.19, now);
+                    oscillator.connect(voice);
+                    voice.connect(filter);
+                    oscillator.start(now);
+                    oscillator.stop(now + 0.36);
+                });
+
+                window.setTimeout(() => {
+                    if (context.state !== "closed") context.close().catch(() => {});
+                }, 550);
+            };
+
+            if (context.state === "running") {
+                play();
+            } else {
+                context.resume().then(play).catch(() => {
+                    if (context.state !== "closed") context.close().catch(() => {});
+                });
+            }
+        } catch (_) {
+            /* La navegación sigue funcionando si el dispositivo no permite audio. */
+        }
+    };
+
     /* 4. NAVEGACIÓN ENTRE PÁGINAS */
     document.querySelectorAll('a[href$=".html"]:not([target="_blank"])')
         .forEach(link => {
