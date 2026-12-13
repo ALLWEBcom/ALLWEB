@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
         element.textContent = new Date().getFullYear();
     });
 
-    /* INTRO VISUAL: breve, silenciosa y respetuosa con la reproducción automática */
+    /* BIENVENIDA ALLWEB: entrada visual y firma sonora espacial breve */
     const welcomeIntro = document.getElementById("welcome-intro");
     if (welcomeIntro) {
         let alreadyShown = false;
@@ -29,10 +29,95 @@ document.addEventListener("DOMContentLoaded", () => {
         if (alreadyShown) {
             welcomeIntro.remove();
         } else {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            let audioContext = null;
+            let audioStarted = false;
+            let gestureHandler = null;
+            let gestureExpiry = null;
+
+            const playWelcomeSound = () => {
+                if (audioStarted || !AudioContextClass) return;
+                try {
+                    audioContext = audioContext || new AudioContextClass();
+                    if (audioContext.state !== "running") {
+                        audioContext.resume().then(() => {
+                            if (!audioStarted && welcomeIntro.isConnected) playWelcomeSound();
+                        }).catch(() => {});
+                        return;
+                    }
+
+                    audioStarted = true;
+                    if (gestureHandler) {
+                        ["pointerdown", "keydown"].forEach(type =>
+                            window.removeEventListener(type, gestureHandler, true)
+                        );
+                    }
+                    window.clearTimeout(gestureExpiry);
+
+                    const now = audioContext.currentTime;
+                    const master = audioContext.createGain();
+                    const filter = audioContext.createBiquadFilter();
+                    const panner = audioContext.createStereoPanner
+                        ? audioContext.createStereoPanner()
+                        : null;
+
+                    filter.type = "lowpass";
+                    filter.frequency.setValueAtTime(1500, now);
+                    filter.frequency.exponentialRampToValueAtTime(620, now + 1.8);
+                    master.gain.setValueAtTime(0.0001, now);
+                    master.gain.exponentialRampToValueAtTime(0.045, now + 0.22);
+                    master.gain.setValueAtTime(0.035, now + 0.75);
+                    master.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
+
+                    if (panner) {
+                        panner.pan.setValueAtTime(-0.72, now);
+                        panner.pan.linearRampToValueAtTime(0.72, now + 0.72);
+                        panner.pan.linearRampToValueAtTime(-0.55, now + 1.42);
+                        panner.pan.linearRampToValueAtTime(0, now + 1.9);
+                        filter.connect(panner);
+                        panner.connect(master);
+                    } else {
+                        filter.connect(master);
+                    }
+                    master.connect(audioContext.destination);
+
+                    [196, 293.66, 392].forEach((frequency, index) => {
+                        const oscillator = audioContext.createOscillator();
+                        const voiceGain = audioContext.createGain();
+                        oscillator.type = index === 2 ? "sine" : "triangle";
+                        oscillator.frequency.setValueAtTime(frequency, now);
+                        oscillator.detune.setValueAtTime(index === 1 ? -4 : 3, now);
+                        voiceGain.gain.setValueAtTime(index === 2 ? 0.19 : 0.11, now);
+                        oscillator.connect(voiceGain);
+                        voiceGain.connect(filter);
+                        oscillator.start(now);
+                        oscillator.stop(now + 1.95);
+                    });
+
+                    window.setTimeout(() => {
+                        if (audioContext && audioContext.state !== "closed") audioContext.close().catch(() => {});
+                    }, 2300);
+                } catch (_) {
+                    /* El sitio continúa funcionando aunque el dispositivo no admita audio web. */
+                }
+            };
+
+            // El sonido se intenta al abrir; algunos navegadores solo lo habilitan tras el primer toque.
+            playWelcomeSound();
+            gestureHandler = () => playWelcomeSound();
+            ["pointerdown", "keydown"].forEach(type =>
+                window.addEventListener(type, gestureHandler, { capture: true, once: true, passive: true })
+            );
+            gestureExpiry = window.setTimeout(() => {
+                if (!audioStarted && audioContext && audioContext.state !== "closed") {
+                    audioContext.close().catch(() => {});
+                }
+            }, 2600);
+
             window.setTimeout(() => {
                 welcomeIntro.classList.add("is-closing");
-                window.setTimeout(() => welcomeIntro.remove(), 700);
-            }, 1600);
+                window.setTimeout(() => welcomeIntro.remove(), 750);
+            }, 2000);
         }
     }
 
