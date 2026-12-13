@@ -65,8 +65,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     filter.frequency.setValueAtTime(1500, now);
                     filter.frequency.exponentialRampToValueAtTime(620, now + 1.8);
                     master.gain.setValueAtTime(0.0001, now);
-                    master.gain.exponentialRampToValueAtTime(0.045, now + 0.22);
-                    master.gain.setValueAtTime(0.035, now + 0.75);
+                    master.gain.exponentialRampToValueAtTime(0.14, now + 0.22);
+                    master.gain.setValueAtTime(0.10, now + 0.75);
                     master.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
 
                     if (panner) {
@@ -87,7 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         oscillator.type = index === 2 ? "sine" : "triangle";
                         oscillator.frequency.setValueAtTime(frequency, now);
                         oscillator.detune.setValueAtTime(index === 1 ? -4 : 3, now);
-                        voiceGain.gain.setValueAtTime(index === 2 ? 0.19 : 0.11, now);
+                        voiceGain.gain.setValueAtTime(index === 2 ? 0.28 : 0.20, now);
                         oscillator.connect(voiceGain);
                         voiceGain.connect(filter);
                         oscillator.start(now);
