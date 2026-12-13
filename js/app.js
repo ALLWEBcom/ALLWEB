@@ -265,18 +265,26 @@ document.addEventListener("DOMContentLoaded", () => {
                 const href = link.getAttribute("href");
 
                 if (!href || href.startsWith("#")) return;
+                // Mantén el sitio en GitHub Pages si se abrió por el dominio no configurado.
+                const legacyHosts = ["www.allwebcolombia.com.co", "allwebcolombia.com.co"];
+                const cameFromLegacyHost = legacyHosts.includes(window.location.hostname.toLowerCase());
+                const isRelativeLink = !/^(?:[a-z][a-z0-9+.-]*:|\\/\\/)/i.test(href);
+                if (!isRelativeLink && !cameFromLegacyHost) return;
 
-                const destination = new URL(href, window.location.href);
-
-                if (destination.origin !== window.location.origin) return;
+                const canonicalBase = "https://allwebcom.github.io/ALLWEB/";
+                const destination = new URL(
+                    href,
+                    cameFromLegacyHost ? canonicalBase : window.location.href
+                );
+                if (destination.origin !== window.location.origin && !cameFromLegacyHost) return;
 
                 event.preventDefault();
-
+                playNavigationSound();
                 document.body.classList.add("page-changing");
 
                 window.setTimeout(() => {
                     window.location.href = destination.href;
-                }, 180);
+                }, 360);
             });
         });
 
