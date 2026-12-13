@@ -3073,3 +3073,38 @@ section::before,
         animation-delay: 0ms;
     }
 }
+
+/* Caso real publicado: La Central */
+.live-project-section { padding-top: 16px; }
+.live-project-card { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); overflow:hidden; border:1px solid rgba(0,242,254,.2); border-radius:22px; background:linear-gradient(145deg,rgba(14,24,40,.98),rgba(7,12,22,.98)); box-shadow:0 24px 70px rgba(0,0,0,.28); }
+.live-project-visual { min-height:430px; padding:32px; display:flex; flex-direction:column; justify-content:space-between; gap:28px; background:radial-gradient(ellipse at 25% 15%,rgba(229,175,68,.26),transparent 44%),linear-gradient(145deg,#172334,#0c131d 70%); }
+.live-project-brand { display:flex; align-items:center; gap:13px; color:#fff; }
+.live-project-mark { display:grid; place-items:center; width:46px; height:46px; border-radius:50%; color:#19202c; background:linear-gradient(135deg,#f6d77b,#c7832e); font-weight:800; letter-spacing:-.06em; }
+.live-project-brand strong,.live-project-brand small { display:block; }
+.live-project-brand strong { font-family:"Orbitron",sans-serif; font-size:14px; letter-spacing:.08em; }
+.live-project-brand small { margin-top:4px; color:#d5c59f; font-size:9px; letter-spacing:.16em; }
+.live-project-screen { width:min(100%,430px); align-self:center; overflow:hidden; border:1px solid rgba(255,255,255,.23); border-radius:15px; background:#f8f6ef; box-shadow:0 20px 55px rgba(0,0,0,.35); transform:perspective(1000px) rotateY(-5deg) rotateX(2deg); }
+.live-project-screenbar { display:flex; align-items:center; gap:5px; height:31px; padding:0 10px; color:#566070; background:#fff; border-bottom:1px solid #e9e7e1; }
+.live-project-screenbar i { width:6px; height:6px; border-radius:50%; background:#dfb64e; }
+.live-project-screenbar i:first-child { background:#e48472; }.live-project-screenbar i:nth-child(2){background:#e8c46a}
+.live-project-screenbar span { margin-left:8px; font-size:8px; }
+.live-project-showcase { position:relative; min-height:235px; padding:32px 26px; color:#fff; background:linear-gradient(115deg,rgba(11,20,33,.92),rgba(27,35,38,.75)),url("https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=1100&q=80") center/cover; }
+.live-project-label { color:#efc86c; font-size:9px; font-weight:800; letter-spacing:.16em; }
+.live-project-showcase strong { display:block; margin:18px 0 10px; font-family:"Orbitron",sans-serif; font-size:clamp(19px,2.5vw,27px); line-height:1.3; }
+.live-project-showcase small { color:rgba(255,255,255,.8); font-size:10px; }
+.live-project-product { display:flex; gap:11px; margin-top:25px; }
+.live-project-product i { display:grid; place-items:center; width:34px; height:34px; border:1px solid rgba(255,255,255,.3); border-radius:10px; color:#f3d17a; background:rgba(10,15,22,.34); }
+.live-project-copy { padding:clamp(28px,4vw,48px); align-self:center; }
+.live-project-status { display:inline-flex; align-items:center; gap:8px; margin-bottom:20px; padding:8px 11px; border:1px solid rgba(76,210,153,.24); border-radius:99px; color:#a9edcf; background:rgba(76,210,153,.08); font-size:9px; font-weight:800; letter-spacing:.08em; }
+.live-project-status span { width:7px; height:7px; border-radius:50%; background:#4cd299; box-shadow:0 0 10px rgba(76,210,153,.6); }
+.live-project-copy h2 { margin:12px 0; font-family:"Orbitron",sans-serif; font-size:clamp(21px,3vw,30px); line-height:1.35; }
+.live-project-copy h2 span { color:#56dce6; }
+.live-project-copy>p { color:var(--muted); line-height:1.75; font-size:14px; }
+.live-project-features { display:grid; gap:11px; margin:22px 0; padding:0; list-style:none; }
+.live-project-features li { display:flex; gap:10px; align-items:flex-start; color:#e7edf5; font-size:12px; line-height:1.5; }
+.live-project-features i { margin-top:3px; color:#5ce2b0; }
+.live-project-meta { display:flex; flex-wrap:wrap; gap:10px 18px; margin-bottom:23px; color:#abb7c7; font-size:10px; }
+.live-project-meta span { display:inline-flex; gap:7px; align-items:center; }
+.live-project-meta i { color:#61dce6; }
+@media(max-width:800px){.live-project-card{grid-template-columns:1fr}.live-project-visual{min-height:340px;padding:25px}.live-project-screen{transform:none}}
+@media(max-width:480px){.live-project-visual{min-height:310px;padding:19px}.live-project-showcase{min-height:200px;padding:24px 20px}.live-project-copy{padding:25px 21px}.live-project-copy .btn{width:100%;justify-content:center}}
