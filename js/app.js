@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     audioStarted = true;
                     if (gestureHandler) {
-                        ["pointerdown", "keydown"].forEach(type =>
+                        ["pointerdown", "touchstart", "keydown"].forEach(type =>
                             window.removeEventListener(type, gestureHandler, true)
                         );
                     }
@@ -105,7 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // El sonido se intenta al abrir; algunos navegadores solo lo habilitan tras el primer toque.
             playWelcomeSound();
             gestureHandler = () => playWelcomeSound();
-            ["pointerdown", "keydown"].forEach(type =>
+            ["pointerdown", "touchstart", "keydown"].forEach(type =>
                 window.addEventListener(type, gestureHandler, { capture: true, once: true, passive: true })
             );
             gestureExpiry = window.setTimeout(() => {
