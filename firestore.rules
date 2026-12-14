@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == "allwebcolombia@gmail.com";
+    }
+
+    match /quoteRequests/{requestId} {
+      // The public configurator may only create a new pending request.
+      allow create: if request.resource.data.keys().hasAll([
+          "customer", "business", "email", "phone", "options",
+          "status", "source", "createdAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "customer", "business", "email", "phone", "options",
+          "status", "source", "createdAt"
+        ])
+        && request.resource.data.customer is string
+        && request.resource.data.customer.size() > 0
+        && request.resource.data.customer.size() <= 120
+        && request.resource.data.business is string
+        && request.resource.data.business.size() <= 120
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 40
+        && request.resource.data.options is list
+        && request.resource.data.options.size() > 0
+        && request.resource.data.options.size() <= 30
+        && request.resource.data.status == "pending"
+        && request.resource.data.source == "website-builder"
+        && request.resource.data.createdAt == request.time;
+
+      allow read: if isOwner();
+
+      // Owner can only move a request from pending to sent.
+      allow update: if isOwner()
+        && resource.data.status == "pending"
+        && request.resource.data.status == "sent"
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["status", "sentAt", "sentBy"])
+        && request.resource.data.sentAt == request.time
+        && request.resource.data.sentBy == request.auth.token.email;
+
+      allow delete: if isOwner();
+    }
+  }
+}

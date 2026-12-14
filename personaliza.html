@@ -125,11 +125,13 @@
         </section>
         <div class="builder-selection" aria-live="polite"><span id="builder-count">0 opciones seleccionadas</span><strong>No se realiza ningún cobro aquí</strong></div>
         <div class="builder-contact">
-          <label>Tu nombre (opcional)<input type="text" name="customer" autocomplete="name" placeholder="¿Cómo te llamas?"></label>
+          <label>Tu nombre<input type="text" name="customer" required autocomplete="name" placeholder="¿Cómo te llamas?"></label>
           <label>Nombre de tu negocio (opcional)<input type="text" name="business" autocomplete="organization" placeholder="¿Cómo se llama tu negocio?"></label>
+          <label>Tu correo<input type="email" name="email" required autocomplete="email" placeholder="nombre@correo.com"></label>
+          <label>Tu WhatsApp<input type="tel" name="phone" required autocomplete="tel" placeholder="300 000 0000"></label>
         </div>
-        <button class="btn btn-whatsapp builder-submit" type="submit"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar mi selección por WhatsApp</button>
-        <p class="builder-footnote">Tu selección abrirá WhatsApp con un mensaje listo para revisar. El precio final y las integraciones se confirman contigo antes de empezar.</p>
+        <button class="btn btn-primary builder-submit" id="builder-submit" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Enviar solicitud de cotización</button>
+        <p class="builder-footnote">Tu solicitud llegará directamente al panel privado de ALLWEB como pendiente de revisión. No se realiza ningún cobro.</p>
       </form>
       <p class="builder-bottom-cta">¿Prefieres hablar primero? <a href="contacto.html">Cuéntanos tu idea</a>.</p>
     </section>
@@ -146,26 +148,57 @@
       builderCount.textContent = count + (count === 1 ? " opción seleccionada" : " opciones seleccionadas");
     };
     builderForm.addEventListener("change", updateBuilderCount);
-    builderForm.addEventListener("submit", event => {
+    builderForm.addEventListener("submit", async event => {
       event.preventDefault();
+      const submit = document.getElementById("builder-submit");
       const selected = Array.from(builderForm.querySelectorAll('input[name="option"]:checked'));
-      const customer = builderForm.elements.customer.value.trim() || "No indicado";
-      const business = builderForm.elements.business.value.trim() || "No indicado";
-      const choices = selected.length
-        ? selected.map(option => "- " + option.dataset.category + ": " + option.value).join("\n")
-        : "- Quiero asesoría para elegir las funciones que necesito";
-      const message = [
-        "Hola ALLWEB, quiero cotizar una página web desde $200.000 COP.",
-        "Nombre: " + customer,
-        "Negocio: " + business,
-        "",
-        "Opciones que me interesan:",
-        choices,
-        "",
-        "Por favor, ayúdenme a revisar el alcance y el valor final."
-      ].join("\n");
-      const url = "https://wa.me/573042753303?text=" + encodeURIComponent(message);
-      window.open(url, "_blank", "noopener,noreferrer");
+      const customer = builderForm.elements.customer.value.trim();
+      const business = builderForm.elements.business.value.trim();
+      const email = builderForm.elements.email.value.trim();
+      const phone = builderForm.elements.phone.value.trim();
+      if (!customer || !email || !phone) {
+        alert("Por favor completa tu nombre, correo y WhatsApp para poder responderte.");
+        return;
+      }
+      if (!selected.length) {
+        alert("Selecciona al menos una opción o marca «Quiero asesoría».");
+        return;
+      }
+      submit.disabled = true;
+      submit.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Enviando solicitud…';
+      try {
+        const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
+        const { getFirestore, collection, addDoc, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+        const firebaseConfig = {
+          apiKey: "AIzaSyABpaGuzz2oW7CqGi4gyK6klY29fbKh8Nw",
+          authDomain: "allweb-resenas.firebaseapp.com",
+          projectId: "allweb-resenas",
+          storageBucket: "allweb-resenas.firebasestorage.app",
+          messagingSenderId: "384949733251",
+          appId: "1:384949733251:web:1018d4aa99be13d8c0d8b6",
+          measurementId: "G-GWNBVYK8YL"
+        };
+        const app = initializeApp(firebaseConfig, "public-quote-request");
+        const db = getFirestore(app);
+        const options = selected.map(option => ({ category: option.dataset.category, name: option.value }));
+        const requestRef = await addDoc(collection(db, "quoteRequests"), {
+          customer, business, email, phone, options,
+          status: "pending",
+          source: "website-builder",
+          createdAt: serverTimestamp()
+        });
+        builderForm.reset();
+        updateBuilderCount();
+        const notice = document.querySelector(".builder-notice");
+        notice.innerHTML = '<i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>¡Solicitud recibida! Tu número de referencia es ' + requestRef.id.slice(0, 8).toUpperCase() + '. ALLWEB la revisará y se pondrá en contacto contigo.</span>';
+        notice.scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (error) {
+        console.error("No se pudo enviar la solicitud:", error);
+        alert("No pudimos registrar tu solicitud. Inténtalo de nuevo en unos minutos o contáctanos por WhatsApp.");
+      } finally {
+        submit.disabled = false;
+        submit.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Enviar solicitud de cotización';
+      }
     });
   </script>
 </body>
