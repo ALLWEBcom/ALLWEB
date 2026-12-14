@@ -112,6 +112,51 @@
 </head>
 <body>
 
+<!-- Video de fondo exclusivo de la página principal -->
+<div class="home-video-background" aria-hidden="true">
+  <video class="home-video-background__media" autoplay muted loop playsinline preload="metadata" poster="fondo-allweb-hd.jpg">
+    <source src="fondo-principal-allweb.mp4" type="video/mp4">
+  </video>
+  <div class="home-video-background__shade"></div>
+</div>
+<style>
+.home-video-background {
+  position: fixed;
+  inset: 0;
+  z-index: -11;
+  overflow: hidden;
+  pointer-events: none;
+  background: #080b12;
+}
+.home-video-background__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  opacity: .48;
+  filter: saturate(.78);
+}
+.home-video-background__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(3,7,14,.70) 0%, rgba(5,10,20,.58) 45%, rgba(5,9,17,.88) 100%),
+    linear-gradient(90deg, rgba(4,9,18,.48), rgba(4,9,18,.18) 52%, rgba(4,9,18,.48));
+}
+@media (max-width: 700px) {
+  .home-video-background__media { object-position: center; opacity: .34; }
+  .home-video-background__shade {
+    background: linear-gradient(180deg, rgba(3,7,14,.76), rgba(5,9,17,.82));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-video-background__media { display: none; }
+}
+</style>
+
 <div class="welcome-intro" id="welcome-intro" role="region" aria-label="Bienvenido a ALLWEB">
   <div class="welcome-intro__content">
     <div class="welcome-intro__logo" aria-label="ALLWEB">
