@@ -120,6 +120,15 @@
         <p>Trae aquí las opciones que pidió el cliente, revisa los valores y define exactamente qué incluye la entrega.</p>
       </div>
 
+      <section class="admin-card" id="incoming-requests-card" style="margin-bottom:20px">
+        <h2><i class="fa-solid fa-inbox" aria-hidden="true"></i> Solicitudes recibidas</h2>
+        <p class="deliverable-hint">Las solicitudes de «Arma tu web» aparecen aquí automáticamente, sin copiar mensajes de WhatsApp.</p>
+        <div class="admin-columns" style="grid-template-columns:1fr 1fr;gap:14px">
+          <div><h3>Pendientes de revisar <span id="pending-count">0</span></h3><div id="pending-requests" aria-live="polite">Cargando…</div></div>
+          <div><h3>Cotizaciones enviadas <span id="sent-count">0</span></h3><div id="sent-requests" aria-live="polite">Cargando…</div></div>
+        </div>
+        <div id="request-status" class="admin-status" role="status" aria-live="polite"></div>
+      </section>
       <div class="admin-columns">
         <div>
           <section class="admin-card">
@@ -220,10 +229,11 @@
           <div class="monthly-total"><span>Servicio mensual</span><strong id="monthly-view">$0/mes</strong></div>
           <div class="admin-actions">
             <button id="download-pdf" class="btn btn-primary" type="button"><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar cotización PDF</button>
+            <button id="mark-request-sent" class="btn btn-outline" type="button" disabled><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Marcar como enviada</button>
             <button id="reset-quote" class="btn btn-outline" type="button"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Nueva cotización</button>
           </div>
           <div id="quote-status" class="admin-status" role="status" aria-live="polite"></div>
-          <p class="security-note">La cotización se arma y se descarga en este dispositivo. No se guarda en un historial en línea.</p>
+          <p class="security-note">Las solicitudes se guardan en Firebase. Después de enviar el PDF al cliente por tu canal habitual, marca la solicitud como enviada para moverla al historial.</p>
         </aside>
       </div>
     </section>
@@ -233,6 +243,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const OWNER_EMAIL = "allwebcolombia@gmail.com";
     const firebaseConfig = {
@@ -249,7 +260,11 @@
     const loginPanel = $("login-panel");
     const quoteApp = $("quote-app");
     const loginStatus = $("login-status");
-    const auth = getAuth(initializeApp(firebaseConfig));
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    let activeRequestId = null;
+    let stopRequestsListener = null;
 
     function setStatus(element, text, isError = true) {
       element.textContent = text;
@@ -293,6 +308,7 @@
       if (!user) {
         quoteApp.hidden = true;
         loginPanel.hidden = false;
+        if (stopRequestsListener) { stopRequestsListener(); stopRequestsListener = null; }
         $("logout-button").hidden = true;
         return;
       }
@@ -305,9 +321,91 @@
       quoteApp.hidden = false;
       $("logout-button").hidden = false;
       initializeQuoteForm();
+      listenForQuoteRequests();
     });
 
     $("logout-button").addEventListener("click", () => signOut(auth));
+
+    function listenForQuoteRequests() {
+      if (stopRequestsListener) stopRequestsListener();
+      const requestsQuery = query(collection(db, "quoteRequests"), orderBy("createdAt", "desc"));
+      stopRequestsListener = onSnapshot(requestsQuery, snapshot => {
+        const pending = [];
+        const sent = [];
+        snapshot.forEach(item => {
+          const data = { id: item.id, ...item.data() };
+          (data.status === "sent" ? sent : pending).push(data);
+        });
+        renderRequestList("pending-requests", pending, false);
+        renderRequestList("sent-requests", sent, true);
+        $("pending-count").textContent = pending.length;
+        $("sent-count").textContent = sent.length;
+      }, error => {
+        console.error(error);
+        setStatus($("request-status"), "No se pudieron cargar las solicitudes. Revisa las reglas de Firestore.");
+      });
+    }
+
+    function renderRequestList(targetId, items, isSent) {
+      const target = $(targetId);
+      target.textContent = "";
+      if (!items.length) {
+        const empty = document.createElement("p");
+        empty.className = "deliverable-hint";
+        empty.textContent = isSent ? "Todavía no hay cotizaciones enviadas." : "No hay solicitudes pendientes.";
+        target.append(empty);
+        return;
+      }
+      items.forEach(item => {
+        const card = document.createElement("article");
+        card.style.cssText = "padding:12px;margin:8px 0;border:1px solid #e1e8ef;border-radius:10px;background:#fbfcfd";
+        const title = document.createElement("strong");
+        title.textContent = item.customer + (item.business ? " · " + item.business : "");
+        const details = document.createElement("p");
+        details.style.cssText = "margin:6px 0;color:#64748b;font-size:11px;line-height:1.5";
+        details.textContent = item.email + " · " + item.phone + " · " + (item.options || []).map(option => option.name).join(", ");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "text-action";
+        button.textContent = isSent ? "Ver solicitud" : "Preparar cotización";
+        button.addEventListener("click", () => loadRequestIntoQuote(item));
+        card.append(title, details, button);
+        target.append(card);
+      });
+    }
+
+    function loadRequestIntoQuote(item) {
+      activeRequestId = item.id;
+      $("client-name").value = item.customer || "";
+      $("client-business").value = item.business || "";
+      $("client-phone").value = item.phone || "";
+      $("client-email").value = item.email || "";
+      $("project-name").value = "Solicitud web recibida · " + item.id.slice(0, 8).toUpperCase();
+      $("client-selection").value = (item.options || []).map(option => "- " + option.category + ": " + option.name).join("\n");
+      $("mark-request-sent").disabled = item.status === "sent";
+      document.querySelectorAll(".quote-option").forEach(option => {
+        option.checked = (item.options || []).some(requested => requested.name.toLowerCase() === option.value.toLowerCase());
+      });
+      syncOptions();
+      $("request-status").textContent = "Solicitud " + item.id.slice(0, 8).toUpperCase() + " cargada en el cotizador.";
+      $("client-name").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    $("mark-request-sent").addEventListener("click", async () => {
+      if (!activeRequestId) return;
+      try {
+        await updateDoc(doc(db, "quoteRequests", activeRequestId), {
+          status: "sent",
+          sentAt: serverTimestamp(),
+          sentBy: auth.currentUser?.email || OWNER_EMAIL
+        });
+        $("mark-request-sent").disabled = true;
+        setStatus($("request-status"), "Solicitud marcada como enviada y archivada.", false);
+      } catch (error) {
+        console.error(error);
+        setStatus($("request-status"), "No se pudo actualizar el estado. Revisa las reglas de Firestore.");
+      }
+    });
 
     const money = amount => "$" + Math.round(amount || 0).toLocaleString("es-CO") + " COP";
     const packageSelect = $("base-package");
