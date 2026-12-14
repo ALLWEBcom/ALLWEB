@@ -229,11 +229,13 @@
           <div class="monthly-total"><span>Servicio mensual</span><strong id="monthly-view">$0/mes</strong></div>
           <div class="admin-actions">
             <button id="download-pdf" class="btn btn-primary" type="button"><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar cotización PDF</button>
+            <button id="send-whatsapp" class="btn btn-outline" type="button"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Preparar envío por WhatsApp</button>
+            <button id="send-email" class="btn btn-outline" type="button"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Preparar envío por correo</button>
             <button id="mark-request-sent" class="btn btn-outline" type="button" disabled><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Marcar como enviada</button>
             <button id="reset-quote" class="btn btn-outline" type="button"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Nueva cotización</button>
           </div>
           <div id="quote-status" class="admin-status" role="status" aria-live="polite"></div>
-          <p class="security-note">Las solicitudes se guardan en Firebase. Después de enviar el PDF al cliente por tu canal habitual, marca la solicitud como enviada para moverla al historial.</p>
+          <p class="security-note">Los botones de WhatsApp y correo descargan el PDF y preparan el mensaje. Adjunta el archivo descargado en la aplicación que se abre. Después de enviarlo, marca la solicitud como enviada.</p>
         </aside>
       </div>
     </section>
@@ -764,7 +766,49 @@
       setStatus($("quote-status"), "Cotización descargada. Revisa el PDF antes de enviarlo al cliente.", false);
     }
 
-    $("download-pdf").addEventListener("click", makePdf);
+    
+      function quoteMessage() {
+        const client = $("client-name").value.trim();
+        const business = $("client-business").value.trim();
+        const number = $("quote-number").value.trim();
+        const total = $("total-view").textContent.trim();
+        const monthly = $("monthly-view").textContent.trim();
+        const lines = Array.from($("quote-lines").querySelectorAll("li"))
+          .map(line => line.innerText.replace(/\\s+/g, " ").trim())
+          .filter(Boolean);
+        return "Hola " + client + ", te compartimos la cotización de ALLWEB para " + business +
+          ".\\nCotización: " + number + "\\nTotal: " + total +
+          "\\nServicio mensual: " + monthly +
+          (lines.length ? "\\nIncluye:\\n" + lines.map(line => "• " + line).join("\\n") : "") +
+          "\\n\\nAdjuntamos el PDF con el detalle de la propuesta. Quedamos atentos a tus comentarios.\\nALLWEB";
+      }
+
+      $("send-whatsapp").addEventListener("click", () => {
+        const phone = $("client-phone").value.replace(/\\D/g, "");
+        if (!$("client-name").value.trim() || !$("client-business").value.trim() || !phone) {
+          setStatus($("quote-status"), "Completa el nombre, negocio y teléfono del cliente para preparar WhatsApp.");
+          return;
+        }
+        makePdf();
+        const internationalPhone = phone.startsWith("57") ? phone : "57" + phone;
+        window.open("https://wa.me/" + internationalPhone + "?text=" + encodeURIComponent(quoteMessage()), "_blank", "noopener,noreferrer");
+        setStatus($("quote-status"), "PDF descargado. En WhatsApp, adjunta el archivo descargado y envía el mensaje.", false);
+      });
+
+      $("send-email").addEventListener("click", () => {
+        const email = $("client-email").value.trim();
+        if (!$("client-name").value.trim() || !$("client-business").value.trim() || !email) {
+          setStatus($("quote-status"), "Completa el nombre, negocio y correo del cliente para preparar el correo.");
+          return;
+        }
+        makePdf();
+        const subject = "Cotización ALLWEB " + $("quote-number").value.trim() + " - " + $("client-business").value.trim();
+        const body = quoteMessage() + "\\n\\nPor favor adjunta el PDF que acabas de descargar antes de enviar este correo.";
+        window.location.href = "mailto:" + encodeURIComponent(email) + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        setStatus($("quote-status"), "PDF descargado y correo preparado. Adjunta el archivo descargado antes de enviarlo.", false);
+      });
+
+      $("download-pdf").addEventListener("click", makePdf);
   </script>
 </body>
 </html>
