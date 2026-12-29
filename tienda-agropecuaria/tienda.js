@@ -6,7 +6,7 @@ import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstati
 // Completa estos datos en Firebase Console. Nunca publiques claves privadas o contraseñas aquí.
 const firebaseConfig = { apiKey:"REEMPLAZAR_API_KEY", authDomain:"REEMPLAZAR_PROYECTO.firebaseapp.com", projectId:"REEMPLAZAR_PROYECTO", storageBucket:"REEMPLAZAR_PROYECTO.appspot.com", appId:"REEMPLAZAR_APP_ID" };
 const OWNER_EMAIL = "CAMBIAR_POR_CORREO_DEL_PROPIETARIO";
-const WHATSAPP_NUMBER = "57XXXXXXXXXX"; // País + número, solo dígitos.
+const WHATSAPP_NUMBER = "573000999837"; // WhatsApp Colombia, país + número, solo dígitos.
 
 const $ = id => document.getElementById(id);
 const money = value => new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(Number(value)||0);
