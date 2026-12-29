@@ -1,0 +1,15 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAgroOwner() {
+      return request.auth != null
+        && request.auth.token.email == "CAMBIAR_POR_CORREO_DEL_PROPIETARIO";
+    }
+    match /agroProducts/{fileName} {
+      allow read: if true;
+      allow write: if isAgroOwner()
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+  }
+}
