@@ -6,7 +6,7 @@ service cloud.firestore {
         && request.auth.token.email == "CAMBIAR_POR_CORREO_DEL_PROPIETARIO";
     }
     match /agroProducts/{productId} {
-      allow read: if resource.data.active == true;
+      allow read: if isAgroOwner() || resource.data.active == true;
       allow create: if isAgroOwner()
         && request.resource.data.keys().hasAll(["name","reference","category","price","stock","description","active","imageUrl","createdAt","updatedAt"])
         && request.resource.data.name is string
