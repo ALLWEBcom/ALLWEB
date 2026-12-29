@@ -39,3 +39,24 @@ if(firebaseReady)onAuthStateChanged(auth,user=>{const allowed=user&&user.email.t
 $("logout").onclick=()=>signOut(auth);
 $("product-form").addEventListener("submit",async e=>{e.preventDefault();if(!auth?.currentUser||auth.currentUser.email.toLowerCase()!==OWNER_EMAIL.toLowerCase())return;const message=$("product-message");message.textContent="Guardando…";try{let imageUrl=editingId?products.find(p=>p.id===editingId)?.imageUrl||"":"";const file=$("product-image").files[0];if(file){if(file.size>5*1024*1024)throw new Error("La imagen debe pesar máximo 5 MB.");const imageRef=ref(storage,"agroProducts/"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_"));await uploadBytes(imageRef,file);imageUrl=await getDownloadURL(imageRef);}const data={name:$("product-name").value.trim(),reference:$("product-ref").value.trim(),category:$("product-category").value,price:Number($("product-price").value),stock:Number($("product-stock").value)||0,description:$("product-description").value.trim(),active:$("product-active").checked,imageUrl,updatedAt:serverTimestamp()};if(editingId)await updateDoc(doc(db,"agroProducts",editingId),data);else await addDoc(collection(db,"agroProducts"),{...data,createdAt:serverTimestamp()});message.textContent="Producto guardado correctamente.";resetForm();}catch(err){message.textContent="No se pudo guardar: "+err.message;}});
 renderProducts();renderCart();
+
+
+// GSAP / ScrollTrigger: parallax suave y expansión de fotografía al entrar en pantalla.
+function initScrollExperience(){
+  if(!window.gsap || !window.ScrollTrigger || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const gsap=window.gsap;
+  gsap.registerPlugin(window.ScrollTrigger);
+  gsap.from(".hero-copy > *",{y:26,opacity:0,duration:.85,stagger:.1,ease:"power3.out",delay:.12});
+  gsap.to(".hero-art",{yPercent:14,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
+  document.querySelectorAll(".story-photo").forEach((figure)=>{
+    const photo=figure.querySelector("img");
+    gsap.fromTo(photo,{scale:1.24},{scale:1,duration:1,ease:"none",scrollTrigger:{trigger:figure,start:"top 88%",end:"bottom 18%",scrub:1.15}});
+    gsap.fromTo(figure,{clipPath:"inset(9% 7% 9% 7% round 22px)"},{clipPath:"inset(0% 0% 0% 0% round 22px)",ease:"none",scrollTrigger:{trigger:figure,start:"top 88%",end:"center 48%",scrub:1}});
+  });
+  gsap.from(".story-heading > *",{y:34,opacity:0,duration:.8,stagger:.12,ease:"power3.out",scrollTrigger:{trigger:".field-story",start:"top 72%"}});
+  gsap.utils.toArray(".category-card,.product-card,.banner-section > div,.contact-section > *").forEach((el)=>{
+    gsap.from(el,{y:28,opacity:0,duration:.65,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 92%",once:true}});
+  });
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>setTimeout(initScrollExperience,80),{once:true});
+else setTimeout(initScrollExperience,80);
