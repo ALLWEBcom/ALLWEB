@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tienda-agropecuaria/tienda.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 </head>
 <body>
 <header class="topbar"><a class="brand" href="#inicio"><span class="brand-mark">🌿</span><span><b>FLOR DEL CAMPO</b><small>AGROPECUARIA</small></span></a>
@@ -16,6 +18,7 @@
 <div class="header-actions"><button class="cart-button" id="open-cart">Carrito <span id="cart-count">0</span></button><button class="owner-button" id="owner-open">Propietario</button></div></header>
 <main id="inicio">
 <section class="hero"><div class="hero-copy"><span class="eyebrow">EL CAMPO ES NUESTRA PASIÓN</span><h1>Todo para cuidar<br><em>lo que haces crecer.</em></h1><p>Alimentos, salud animal y soluciones para el campo, en un solo lugar.</p><div class="hero-actions"><a class="btn primary" href="#productos">Explorar productos</a><a class="btn ghost" href="#contacto">Hablar con nosotros</a></div><div class="hero-trust"><span>✓ Atención cercana</span><span>✓ Productos seleccionados</span><span>✓ Cotización fácil</span></div></div><div class="hero-art"><div class="sun"></div><div class="field field-one"></div><div class="field field-two"></div><div class="farm-card"><span>🐄</span><span>🐎</span><span>🐓</span><span>🐕</span><b>Del campo, para el campo.</b></div></div></section>
+<section class="field-story" aria-label="Nuestra esencia"><div class="story-heading"><span class="eyebrow">RAÍCES EN EL CAMPO</span><h2>El cuidado de tu tierra<br><em>merece lo mejor.</em></h2><p>Soluciones para el bienestar animal y el trabajo diario del productor.</p></div><figure class="story-photo story-photo-wide"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85" alt="Cultivos verdes y paisaje rural" loading="lazy"><figcaption>Comprometidos con el campo y quienes lo hacen crecer.</figcaption></figure><figure class="story-photo story-photo-tall"><img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1000&q=85" alt="Ganado en un entorno rural" loading="lazy"><figcaption>Bienestar y confianza en cada elección.</figcaption></figure></section>
 <section class="category-section section" id="categorias"><div class="section-head"><div><span class="eyebrow">COMPRA POR CATEGORÍA</span><h2>Encuentra lo que necesitas</h2></div><p>Explora nuestras líneas de productos.</p></div><div class="category-grid" id="category-grid">
 <button class="category-card active" data-category="Todos"><span>🌾</span><b>Todos</b><small>Ver catálogo</small></button>
 <button class="category-card" data-category="Concentrados"><span>🥣</span><b>Concentrados</b><small>Nutrición animal</small></button>
